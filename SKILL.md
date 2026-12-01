@@ -13,11 +13,11 @@ Run the bundled scripts with Python 3.10+ from any working directory:
 
 ```sh
 TOOL=/skills/weekly-skill/scripts/kg_tool.py
-python -B "$TOOL" init --case /input/case.json --input /input --work /app/work --output /app/output
-python -B "$TOOL" run --case /input/case.json --input /input --work /app/work --output /app/output
+PYTHON=$(command -v python3 || command -v python)
+"$PYTHON" -B "$TOOL" run --case /input/case.json --input /input --work /app/work --output /app/output
 ```
 
-`init` saves a partial result with the contract keys. `run` produces a queryable first pass. Read `/app/work/sources.json` to confirm source identity and anchor origins, and `/app/work/graph_draft.json` to review candidate entities and relations. Each independent DOI has its own scope. Use the organizer's paragraph IDs from the per-paper JSON when available. Publisher XML can resolve flattened formulas, captions, or table headers. Synthesized IDs are anchors in the local text, and count as neither publisher IDs nor PDF page numbers.
+`run` starts by writing a partial result with the contract keys, then produces a queryable first pass. If it exits nonzero, inspect `/app/output/result.json` for the recorded input or processing failure before retrying. Read `/app/work/sources.json` to confirm source identity and anchor origins, and `/app/work/graph_draft.json` to review candidate entities and relations. Each independent DOI has its own scope. Use the organizer's paragraph IDs from the per-paper JSON when available. Publisher XML can resolve flattened formulas, captions, or table headers. Synthesized IDs are anchors in the local text, and count as neither publisher IDs nor PDF page numbers.
 
 If the input includes only PDFs, use the available PDF text or OCR tool and pass recovered passages through paragraph JSON. Preserve actual page numbers separately, mark OCR uncertainty, and report any inaccessible pages. Preserve conflicts and missing information with the source and affected question.
 
@@ -31,7 +31,7 @@ Copy `graph_draft.json` to `graph_refined.json`. Prioritize gaps that affect the
 - Use the case's actual questions. Write `/app/work/case-queries.json` as an array of objects with `id`, `question`, `op` and `params`. Prefer concrete node IDs for homonyms and `filter` for constrained queries. Each query returns a subgraph, evidence, and any uncertainty. Provide at least three executions, explaining empty results. See [query cookbook](references/query-cookbook.md).
 
 ```sh
-python -B "$TOOL" finish --case /input/case.json --work /app/work --output /app/output \
+"$PYTHON" -B "$TOOL" finish --case /input/case.json --work /app/work --output /app/output \
   --graph /app/work/graph_refined.json --queries /app/work/case-queries.json
 ```
 

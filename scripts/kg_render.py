@@ -9,6 +9,7 @@ labels) so two runs on the same graph produce the same picture.
 from __future__ import annotations
 
 import os
+from html import escape
 from collections import defaultdict
 
 from kg_common import norm_label
@@ -214,7 +215,7 @@ def render_graph(graph: dict, outdir: str) -> dict:
         parts.append('<rect x="%.1f" y="%.1f" width="170" height="40" rx="8" fill="#%02x%02x%02x" stroke="#64748b"/>'
                      % (x - 85, y - 20, *color))
         parts.append('<text x="%.1f" y="%.1f" font-family="Helvetica" font-size="12" text-anchor="middle">%s</text>'
-                     % (x, y + 4, str(node.get("label")).replace("&", "&amp;").replace("<", "&lt;")[:34]))
+                     % (x, y + 4, escape(str(node.get("label"))[:34])))
     parts.append("</svg>")
     path = os.path.join(outdir, "graph.svg")
     write_text(path, "\n".join(parts))

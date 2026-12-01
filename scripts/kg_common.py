@@ -17,7 +17,7 @@ import unicodedata
 SKILL_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(SKILL_ROOT, "assets")
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 SCHEMA_VERSION = "kg-1.0"
 
 DEFAULT_ARTIFACTS = [
@@ -219,12 +219,12 @@ def classify_voice(quote: str, source_author_surnames: list[str]) -> tuple[str, 
 # --------------------------------------------------------------------------- #
 def read_json(path: str) -> dict:
     try:
-        with open(path, "r", encoding="utf-8") as fh:
+        with open(path, "r", encoding="utf-8-sig") as fh:
             return json.load(fh)
     except FileNotFoundError:
         raise KGError("file not found: %s" % path, code="not_found")
-    except json.JSONDecodeError as exc:
-        raise KGError("invalid JSON in %s: %s" % (path, exc), code="bad_json")
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise KGError("invalid JSON in %s: %s" % (path, exc), code="bad_json") from exc
 
 
 def read_text(path: str) -> str:

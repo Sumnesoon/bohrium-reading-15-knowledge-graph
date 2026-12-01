@@ -42,6 +42,8 @@ PARAGRAPH_CONTAINERS = ("paragraphs", "body_paragraphs", "paras", "content", "bl
 # --------------------------------------------------------------------------- #
 def load_case(path: str) -> dict:
     case = read_json(path)
+    if not isinstance(case, dict):
+        raise KGError("case JSON must be an object", code="invalid_case")
     case.setdefault("case_id", case.get("id") or "case")
     case.setdefault("output_contract", {})
     case.setdefault("materials", [])

@@ -25,6 +25,7 @@ import shutil
 import sys
 import tempfile
 import traceback
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -408,11 +409,16 @@ def test_failure_paths(root: str) -> None:
     empty = os.path.join(root, "empty-input")
     os.makedirs(empty, exist_ok=True)
     write_json(os.path.join(empty, "case.json"), CASE)
-    with quiet():
-        code = kg_tool.main(["build", "--case", os.path.join(empty, "case.json"), "--input", empty,
-                             "--work", os.path.join(root, "empty-work"), "--output",
-                             os.path.join(root, "empty-out")])
-    check("failure: empty input exits non-zero with a code", code == 2, "code=%s" % code)
+    output = os.path.join(root, "empty-out")
+    run = _run_pipeline(os.path.join(root, "empty-run"), empty, output)
+    check("failure: empty input exits non-zero with a code", run["code"] == 2)
+    check("failure: empty input preserves case contract and reports why",
+          run["result"].get("status") == "unable"
+          and all(key in run["result"] for key in CASE["output_contract"]["required"])
+          and any(issue.get("code") == "no_sources" for issue in run["result"]["uncertainty"]))
+    bom_case = os.path.join(empty, "bom-case.json")
+    write_text(bom_case, "\ufeff" + json.dumps(CASE))
+    check("parse: case JSON accepts UTF-8 BOM", kg_parse.load_case(bom_case)["case_id"] == CASE["case_id"])
 
     pdf_dir = os.path.join(root, "pdf-input")
     os.makedirs(pdf_dir, exist_ok=True)
@@ -439,6 +445,18 @@ def test_failure_paths(root: str) -> None:
         check("failure: broken XML raises KGError", False, "no exception")
     except KGError as exc:
         check("failure: broken XML raises KGError", exc.code == "bad_xml", exc.code)
+
+
+def test_renderer_failure(root: str, input_dir: str) -> None:
+    work = os.path.join(root, "renderer-failure")
+    output = os.path.join(work, "output")
+    with patch("kg_render.render_graph", side_effect=RuntimeError("renderer unavailable")):
+        run = _run_pipeline(work, input_dir, output)
+    check("e2e: renderer failure preserves graph, queries and reason",
+          run["code"] == 0 and os.path.isfile(os.path.join(output, "graph.json"))
+          and len(run["result"].get("queries", [])) >= 3
+          and any(issue.get("kind") == "figure_unavailable" and issue.get("figure") == "graph"
+                  for issue in run["result"].get("uncertainty", [])))
 
 
 def test_package() -> None:
@@ -524,6 +542,7 @@ def main() -> int:
             ("incremental", lambda: test_incremental(root, input_dir)),
             ("queries", lambda: test_queries(root)),
             ("failure-paths", lambda: test_failure_paths(root)),
+            ("renderer-failure", lambda: test_renderer_failure(root, input_dir)),
             ("source and query boundaries", lambda: test_source_and_query_boundaries(root)),
             ("package", test_package),
         ]:

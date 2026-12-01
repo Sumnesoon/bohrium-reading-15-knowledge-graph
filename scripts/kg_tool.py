@@ -502,12 +502,26 @@ def cmd_finish(args) -> dict:
                                    case.get("output_contract"), None, _registry(args.work))
     # contract check needs the assembled result; run a second, cheap pass below
     conflicts = kg_graph.find_conflicts(graph, alignment)
-    figures = []
+    figures, figure_issues = [], []
     if not args.no_figures:
         import kg_render
-        figures.append(kg_render.render_graph(graph, args.output))
-        figures.append(kg_render.render_evidence_panel(graph, queries, args.output))
+        renderers = (
+            ("graph", lambda: kg_render.render_graph(graph, args.output)),
+            ("evidence_panel", lambda: kg_render.render_evidence_panel(graph, queries, args.output)),
+        )
+        for name, render in renderers:
+            try:
+                figure = render()
+            except (OSError, ValueError, RuntimeError, ImportError) as exc:
+                figure = {"error": "%s: %s" % (type(exc).__name__, exc)}
+            if figure.get("figure"):
+                figures.append(figure)
+            else:
+                figure_issues.append({"kind": "figure_unavailable", "figure": name,
+                                      "detail": figure.get("error") or figure.get("reason")
+                                      or "no available renderer produced this figure"})
     result = _assemble(args, graph, sources, queries, validation, alignment, conflicts, figures)
+    result["uncertainty"].extend(figure_issues)
     validation = kg_graph.validate(graph, sources, relation_vocab, entity_vocab,
                                    case.get("output_contract"), result, _registry(args.work))
     write_json(os.path.join(args.work, "binding-report.json"), bind_report)
@@ -570,12 +584,18 @@ def cmd_finish(args) -> dict:
 
 
 def cmd_run(args) -> dict:
-    if args.case:
-        init = cmd_init(args)
-    else:
-        init = {"status": "skipped"}
-    build = cmd_build(args)
-    finish = cmd_finish(args)
+    init = cmd_init(args) if args.case else {"status": "skipped"}
+    try:
+        build = cmd_build(args)
+        finish = cmd_finish(args)
+    except KGError as exc:
+        result_file = os.path.join(args.output, "result.json")
+        if args.case and os.path.isfile(result_file):
+            result = read_json(result_file)
+            result["status"] = "unable" if exc.code == "no_sources" else "partial"
+            result.setdefault("uncertainty", []).append({"kind": "pipeline_error", **exc.as_dict()})
+            write_json(result_file, result, indent=None)
+        raise
     return {"status": finish["status"], "init": init, "build": build, "finish": finish}
 
 
