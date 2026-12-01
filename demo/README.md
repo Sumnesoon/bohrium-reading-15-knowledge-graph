@@ -12,16 +12,14 @@ primary/secondary-publisher.xml). `results/` is the recorded run after the agent
 refinement pass: result.json, graph.json, validation.json, queries.json,
 alignment.json, conflicts.json, provenance.json, figures, manifest.json.
 
-Reproduce:
+Reproduce the automatic graph and its validation from the bundled papers:
 
 ```bash
-python tools/build_demo_case.py --raw <raw jats> --out demo/input   # or reuse input/
-python scripts/kg_tool.py run --case demo/input/case.json --input demo/input \
-  --work /tmp/w --output /tmp/o
-python tools/refine_demo.py          # needs work/graph_draft.json in place
-python scripts/kg_tool.py finish --case demo/input/case.json --work /tmp/w \
-  --output /tmp/o --graph /tmp/w/graph_refined.json
+python -B scripts/kg_tool.py run --case demo/input/case.json --input demo/input   --work work/demo --output work/demo-output
 ```
+
+See the [paper audit](paper-audit/README.md) for experimental settings, source-table
+verification and a comparison with published Figure 4.
 
 The demo is evidence that the workflow runs on real papers. It is not a benchmark
 score and not a claim about any other corpus.

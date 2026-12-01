@@ -1,0 +1,44 @@
+[
+  {
+    "doi": "10.7717/peerj-cs.2311",
+    "parameters_as_reported": {
+      "base_layers_hidden_size_parameters": [
+        "12",
+        "768",
+        "110M"
+      ],
+      "large_layers_hidden_size_parameters": [
+        "24",
+        "1,024",
+        "340 M"
+      ],
+      "dropout": "0.1",
+      "learning_rate_transformer_and_other_layers": [
+        "3e-5",
+        "1e-4"
+      ],
+      "optimizer": "AdamW"
+    }
+  },
+  {
+    "doi": "10.3390/e28010069",
+    "parameters_as_reported": {
+      "bert_learning_rate_and_optimizer": [
+        "1 × 10−5",
+        "Adam"
+      ],
+      "contrastive_temperature": "0.05",
+      "loss_weights_lambda1_lambda2_lambda3": [
+        "0.8",
+        "0.1",
+        "0.1"
+      ],
+      "epochs_batch_size_max_tokens": [
+        "2",
+        "64",
+        "200"
+      ],
+      "figure_4_shots_per_training_relation": "20, 50, 100, 200, full"
+    }
+  }
+]

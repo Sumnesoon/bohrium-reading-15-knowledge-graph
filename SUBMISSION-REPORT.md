@@ -132,3 +132,9 @@ python submission/scripts/kg_tool.py finish --case demo/input/case.json \
 轨迹 `playground trace validate` = valid（399 事件，来自真实会话 `session.v4.jsonl.zstd`）；
 `scripts/self_test.py` 50/50；`kg_tool.py check --package` 0 error。
 
+
+## 2026-12-01 平台状态复核
+
+Attempt 132102 与本地 2026-12-01 上传包的 SHA-256 一致。平台日志确认已将 33 个文件复制至 `/app/submission`，随后 standalone verifier 抛出 `RuntimeError`。截至本次核验，状态为 `pending_review`，执行状态为 `failed`，没有最终分数。此前已接收的 130986 与 131056 也出现相同的 verifier 错误。
+
+本地重新运行双论文演示，得到 116 个节点、18 条边、317 条可定位引文，22 项校验通过，6 次查询中 5 次返回答案。50 项本地自检全部通过。公开仓库的 `demo/paper-audit/` 保留参数、数值和图表对照记录。
