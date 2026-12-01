@@ -14,6 +14,8 @@ import os
 import re
 from collections import Counter, defaultdict
 
+from kg_parse import contract_fields, contract_required
+
 from kg_common import (
     DEFAULT_ARTIFACTS,
     KGError,
@@ -134,15 +136,13 @@ def _grounded(node: dict, quote: str) -> tuple[bool, str]:
 # --------------------------------------------------------------------------- #
 # binding
 # --------------------------------------------------------------------------- #
-def _resolve_node_ref(ref: str, nodes: list[dict], label_index: dict[str, str]) -> str | None:
+def _resolve_node_ref(ref: str, nodes: list[dict], label_index: dict[str, str | None]) -> str | None:
     if not ref:
         return None
     for node in nodes:
         if node.get("id") == ref:
             return node["id"]
-    if ref in label_index:
-        return label_index[ref]
-    return None
+    return label_index.get(norm_label(ref))
 
 
 def bind(draft: dict, sources: list[dict], alignment: dict | None = None,
@@ -158,7 +158,7 @@ def bind(draft: dict, sources: list[dict], alignment: dict | None = None,
 
     nodes: list[dict] = []
     node_by_id: dict[str, dict] = {}
-    label_index: dict[str, str] = {}
+    label_index: dict[str, str | None] = {}
     used_ids: set[str] = set()
     sequence = {"node": 0, "edge": 0}
     if registry:
@@ -225,7 +225,9 @@ def bind(draft: dict, sources: list[dict], alignment: dict | None = None,
                         node["cluster_id"] = cluster["cluster_id"]
                         break
         for alias in [label] + node["aliases"]:
-            label_index.setdefault(norm_label(alias), node["id"])
+            key = norm_label(alias)
+            if label_index.setdefault(key, node["id"]) != node["id"]:
+                label_index[key] = None
         grounded, why = _grounded(node, node["mentions"][0]["quote"]) if node["mentions"] else (False, "no bound mention")
         node["grounding"] = {"ok": grounded, "detail": why}
         if not grounded:
@@ -290,7 +292,8 @@ def bind(draft: dict, sources: list[dict], alignment: dict | None = None,
         if edge["id"] in {e["id"] for e in edges}:
             edge["id"] = alloc("R")
         signature = (edge["type"], edge["subject"], edge["object"],
-                     edge["evidence"]["source_id"], edge["evidence"]["paragraph_id"])
+                     edge["evidence"]["source_id"], edge["evidence"]["paragraph_id"],
+                     edge["evidence"]["start"], edge["evidence"]["end"], edge["condition"])
         if signature in seen_edges:
             keep = seen_edges[signature]
             if edge["confidence"] > keep["confidence"]:
@@ -331,6 +334,10 @@ def _bind_mention(mention: dict, paragraphs: dict, report: dict) -> dict | None:
         candidates.append((source_id, paragraph_id))
     else:
         candidates.extend([k for k in paragraphs if k[1] == paragraph_id])
+    if len(candidates) > 1:
+        report["errors"].append({"check": "ambiguous_paragraph_source",
+                                 "detail": {"paragraph_id": paragraph_id}})
+        return None
     for key in candidates:
         para = paragraphs.get(key)
         if not para:
@@ -529,7 +536,7 @@ def validate(graph: dict, sources: list[dict], relation_vocab: dict, entity_voca
 
     # contract coverage
     if contract and result is not None:
-        required = [k for k in (contract.get("required") or []) if isinstance(k, str)]
+        required = contract_required(contract)
         payload = result or {}
         missing = [k for k in required if k not in payload]
         check("V18_contract_required_fields", not missing, "missing required fields: %s" % missing)
@@ -592,21 +599,24 @@ def find_conflicts(graph: dict, alignment: dict | None = None) -> list[dict]:
     results = [n for n in graph.get("nodes") or [] if n.get("type") == "result"]
     by_metric = defaultdict(list)
     for node in results:
-        by_metric[(norm_label(node.get("metric") or ""), )].append(node)
+        metric = norm_label(node.get("metric") or "")
+        if metric and node.get("value") is not None:
+            by_metric[metric].append(node)
     counter = 0
     for key, group in by_metric.items():
         by_source = defaultdict(list)
         for node in group:
             for source in node.get("sources") or []:
                 by_source[source].append(node)
-        if len(by_source) < 2:
+        if len(by_source) < 2 or len({str(node["value"]) for node in group}) < 2:
             continue
         counter += 1
         conflicts.append({
             "id": "X-%04d" % counter,
             "kind": "cross_paper_numeric",
             "metric": group[0].get("metric"),
-            "statement": "the same metric is reported with different values in different papers",
+            "statement": "papers report different values under the same metric name",
+            "comparability": "undetermined unless dataset, split, units and experimental conditions agree",
             "values": [
                 {
                     "source_id": source,
@@ -668,6 +678,9 @@ def _edge_view(edge: dict, node_by_id: dict) -> dict:
 
 
 def _match_label(graph: dict, text: str) -> list[dict]:
+    exact_id = [node for node in graph.get("nodes") or [] if node["id"] == text]
+    if exact_id:
+        return exact_id
     key = norm_label(text)
     exact, partial = [], []
     for node in graph.get("nodes") or []:
@@ -746,6 +759,17 @@ def run_query(spec: dict, graph: dict, conflicts: list[dict] | None = None) -> d
                             "reason": "inferred/not asserted; co-occurrence is not a stated relation"})
         return out
 
+    selectors = {"by_label": ("label",), "neighbors": ("node",),
+                 "edges_between": ("a", "b"), "path": ("from", "to"), "filter": ("target",)}
+    for selector in selectors.get(op, ()):
+        matches = _match_label(graph, params.get(selector) or "")
+        if len(matches) > 1:
+            ids = [node["id"] for node in matches]
+            return {"status": "undetermined", "answer": None,
+                    "reason": "Multiple nodes match %r. Select a node ID." % params.get(selector),
+                    "subgraph": subgraph_of([], ids), "evidence": [],
+                    "undetermined": [{"param": selector, "candidate_node_ids": ids}]}
+
     if op == "by_label":
         matches = _match_label(graph, params.get("label") or "")
         if not matches:
@@ -755,7 +779,8 @@ def run_query(spec: dict, graph: dict, conflicts: list[dict] | None = None) -> d
         return {"status": "answered",
                 "answer": {"node": _node_view(node)},
                 "subgraph": subgraph_of([], [node["id"]]),
-                "evidence": [{"node_id": node["id"], **(node.get("mentions") or [{}])[0]}],
+                "evidence": [{"node_id": node["id"], **mention}
+                             for mention in node.get("mentions") or []],
                 "undetermined": []}
 
     if op == "neighbors":
@@ -878,6 +903,9 @@ def run_query(spec: dict, graph: dict, conflicts: list[dict] | None = None) -> d
         picks = []
         target_matches = _match_label(graph, target) if target else []
         target_ids = {n["id"] for n in target_matches}
+        if target and not target_ids:
+            return {"status": "empty", "answer": None, "reason": "no target matches %r" % target,
+                    "subgraph": subgraph_of([]), "evidence": [], "undetermined": []}
         for edge in edges:
             if relation and edge["type"] != relation:
                 continue
@@ -1237,15 +1265,7 @@ CONTRACT_MAP = {
 def build_result(case: dict, graph: dict, sources: list[dict], queries: list[dict],
                  validation: dict, alignment: dict, conflicts: list[dict],
                  artifacts: dict, provenance: dict, extra: dict | None = None) -> dict:
-    contract = case.get("output_contract") or {}
-    fields = []
-    props = contract.get("properties") or {}
-    for key in (contract.get("required") or []):
-        if key not in fields:
-            fields.append(key)
-    for key in props:
-        if key not in fields:
-            fields.append(key)
+    fields = contract_fields(case.get("output_contract"))
 
     evidence = []
     for edge in graph.get("edges") or []:

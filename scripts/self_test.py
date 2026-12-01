@@ -469,6 +469,44 @@ def test_queries(root: str) -> None:
     check("query: natural-language fallback picks an operator", bool(inferred.get("op")), inferred.get("op"))
 
 
+
+def test_source_and_query_boundaries(root: str) -> None:
+    folder = os.path.join(root, "source-revisions")
+    os.makedirs(folder)
+    primary = {"doi": "10.1000/primary", "authors": ["First Author"],
+               "paragraphs": [{"paragraph_id": "p1", "text": "BERT was used by the first paper."}]}
+    secondary = {"doi": "10.1000/secondary", "authors": ["Second Author"],
+                 "paragraphs": [{"paragraph_id": "p1", "text": "BERT was used by the second paper."}]}
+    write_json(os.path.join(folder, "material.json"), {**primary, "papers": [primary, secondary]})
+    sources, _ = kg_parse.build_sources(kg_parse.discover(folder))
+    check("parse: aggregate resolves independent papers despite shared paragraph IDs",
+          [(source["source_id"], source["authors"]) for source in sources] ==
+          [("10.1000/primary", ["First Author"]), ("10.1000/secondary", ["Second Author"])])
+    _, report = kg_graph.bind({"nodes": [{"label": "BERT", "type": "method",
+                                          "mentions": [{"paragraph_id": "p1", "quote": "BERT"}]}]},
+                              sources)
+    check("bind: ambiguous paragraph requires source ID",
+          any(issue["check"] == "ambiguous_paragraph_source" for issue in report["errors"]))
+    paper_file = os.path.join(folder, "primary-material.json")
+    write_json(paper_file, primary)
+    sources, _ = kg_parse.build_sources(kg_parse.discover(folder))
+    check("parse: aggregate does not duplicate a separately indexed paper",
+          len(sources) == 2 and sources[0]["file_name"] == "primary-material.json")
+
+    nodes = [{"id": node_id, "label": "ABC", "type": "method",
+              "mentions": [{"source_id": source}]}
+             for node_id, source in (("E-1", "first"), ("E-2", "second"))]
+    graph = {"nodes": nodes, "edges": []}
+    result = kg_graph.run_query({"op": "by_label", "params": {"label": "ABC"}}, graph)
+    check("query: homonyms return explicit alternatives", result["status"] == "undetermined"
+          and result["undetermined"][0]["candidate_node_ids"] == ["E-1", "E-2"])
+    result = kg_graph.run_query({"op": "by_label", "params": {"label": "E-2"}}, graph)
+    check("query: exact node ID resolves the correct paper",
+          result["status"] == "answered" and result["evidence"][0]["source_id"] == "second")
+    check("contract: field list is preserved",
+          kg_parse.contract_fields(["case_id", "queries"]) == ["case_id", "queries"])
+
+
 # --------------------------------------------------------------------------- #
 def main() -> int:
     as_json = "--json" in sys.argv
@@ -486,6 +524,7 @@ def main() -> int:
             ("incremental", lambda: test_incremental(root, input_dir)),
             ("queries", lambda: test_queries(root)),
             ("failure-paths", lambda: test_failure_paths(root)),
+            ("source and query boundaries", lambda: test_source_and_query_boundaries(root)),
             ("package", test_package),
         ]:
             try:

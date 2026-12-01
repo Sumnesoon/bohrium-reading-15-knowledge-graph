@@ -49,24 +49,21 @@ def load_case(path: str) -> dict:
 
 
 def contract_fields(contract: dict) -> list[str]:
-    """Top-level field names the case asks for (best effort, ordered)."""
+    """Top-level field names requested by a schema or an explicit field list."""
+    if isinstance(contract, list):
+        return contract_required(contract)
     if not isinstance(contract, dict):
         return []
     props = contract.get("properties") or {}
-    ordered = []
-    for key in contract.get("required") or []:
-        if key in props or not props:
-            ordered.append(key)
-    for key in props:
-        if key not in ordered:
-            ordered.append(key)
-    return ordered
+    return list(dict.fromkeys([*contract_required(contract), *props]))
 
 
-def contract_required(contract: dict) -> list[str]:
-    if not isinstance(contract, dict):
+def contract_required(contract) -> list[str]:
+    if isinstance(contract, dict):
+        contract = contract.get("required") or []
+    if not isinstance(contract, list):
         return []
-    return [k for k in (contract.get("required") or []) if isinstance(k, str)]
+    return [key for key in contract if isinstance(key, str) and key]
 
 
 # --------------------------------------------------------------------------- #
@@ -95,19 +92,21 @@ def discover(input_dir: str, case: dict | None = None) -> dict:
             found["other"].append(path)
 
     named = {os.path.basename(p).lower(): p for p in sum(found.values(), [])}
-    reserved = {"case.json", "corpus-manifest.json", "material.json",
+    reserved = {"case.json", "corpus-manifest.json", "corpus_manifest.json", "material.json",
                 "primary-material.json", "secondary-material.json"}
-    material_extra = [
-        p for p in found["json"]
-        if os.path.basename(p).lower() not in reserved
-        and "material" in os.path.basename(p).lower()
-    ]
     declared = []
     for entry in (case or {}).get("materials") or []:
         if isinstance(entry, str):
             declared.append(entry)
         elif isinstance(entry, dict):
             declared.append(entry.get("path") or entry.get("file") or entry.get("name") or "")
+    declared_names = {os.path.basename(entry).casefold() for entry in declared if isinstance(entry, str)}
+    material_extra = [
+        path for path in found["json"]
+        if os.path.basename(path).lower() not in reserved
+        and ("material" in os.path.basename(path).lower()
+             or os.path.basename(path).casefold() in declared_names)
+    ]
     return {
         "input_dir": input_dir,
         "files": found,
@@ -342,12 +341,12 @@ def _paragraph_records(obj, default_section: str = "Body") -> list[dict]:
     records: list[dict] = []
 
     def add(text: str, pid: str | None, section: str, origin: str, extra: dict | None = None):
-        text = norm_ws(text)
-        if not text:
+        if not isinstance(text, str) or not norm_ws(text):
             return
+        text = norm_ws(text)
         rec = {
-            "paragraph_id": pid or "p%03d" % (len(records) + 1),
-            "paragraph_id_origin": origin if pid else "synthesized_sequence",
+            "paragraph_id": str(pid) if pid is not None else "p%03d" % (len(records) + 1),
+            "paragraph_id_origin": origin if pid is not None else "synthesized_sequence",
             "kind": "body",
             "section": norm_ws(section) or default_section,
             "section_id": None,
@@ -369,7 +368,7 @@ def _paragraph_records(obj, default_section: str = "Body") -> list[dict]:
                 pid = item.get("paragraph_id") or item.get("pid") or item.get("id")
                 add(text_val, pid, item.get("section") or default_section,
                     "material_json_id" if pid else "synthesized_sequence",
-                    {k: v for k, v in item.items() if k in ("table", "figure", "label", "caption")})
+                    {k: v for k, v in item.items() if k in ("kind", "table", "figure", "label", "caption")})
         return records
 
     if isinstance(obj, dict):
@@ -384,7 +383,8 @@ def _paragraph_records(obj, default_section: str = "Body") -> list[dict]:
                         pid = item.get("paragraph_id") or item.get("pid") or item.get("id")
                         add(text_val, pid,
                             item.get("section") or item.get("section_title") or default_section,
-                            "material_json_id" if pid else "synthesized_sequence")
+                            "material_json_id" if pid else "synthesized_sequence",
+                            {k: v for k, v in item.items() if k in ("kind", "table", "figure", "label", "caption")})
                 if records:
                     return records
         # sections mapping: {section: [paragraphs]}
@@ -409,7 +409,8 @@ def parse_material_json(path: str, obj=None) -> dict:
     meta = {}
     if isinstance(obj, dict):
         for key in ("doi", "title", "authors", "year", "journal", "license", "source_id", "id"):
-            if key in obj and not isinstance(obj[key], (list, dict)):
+            if key in obj and (not isinstance(obj[key], (list, dict))
+                               or (key == "authors" and isinstance(obj[key], list))):
                 meta[key] = obj[key]
         for key in ("metadata", "meta", "paper", "source"):
             if isinstance(obj.get(key), dict):
@@ -419,11 +420,18 @@ def parse_material_json(path: str, obj=None) -> dict:
     paragraphs = _paragraph_records(obj)
     if not paragraphs:
         raise KGError("no paragraph records in %s" % path, code="no_paragraphs")
+    indexed = {}
+    for paragraph in paragraphs:
+        pid = paragraph["paragraph_id"]
+        if pid in indexed and indexed[pid]["text"] != paragraph["text"]:
+            raise KGError("conflicting text at paragraph %s in %s" % (pid, path),
+                          code="ambiguous_paragraph")
+        indexed.setdefault(pid, paragraph)
     return {
         "kind": "text-material",
         "path": path,
         "meta": meta,
-        "paragraphs": paragraphs,
+        "paragraphs": list(indexed.values()),
         "sha256": sha256_file(path),
         "byte_size": os.path.getsize(path),
         "notes": [],
@@ -434,26 +442,31 @@ def parse_material_json(path: str, obj=None) -> dict:
 # corpus assembly
 # --------------------------------------------------------------------------- #
 def _manifest_entries(manifest: dict | None) -> list[dict]:
-    if not manifest:
+    if isinstance(manifest, list):
+        return [v for v in manifest if isinstance(v, dict)]
+    if not isinstance(manifest, dict):
         return []
     for key in ("papers", "sources", "corpus", "documents", "items"):
         value = manifest.get(key)
         if isinstance(value, list):
             return [v for v in value if isinstance(v, dict)]
-    if isinstance(manifest, list):
-        return [v for v in manifest if isinstance(v, dict)]
     return []
 
 
-def _match_manifest_entry(entry: dict, path: str, index: int) -> bool:
-    base = os.path.basename(path).lower()
-    for key in ("path", "file", "filename", "material", "source_file"):
-        value = entry.get(key)
-        if isinstance(value, str) and value and os.path.basename(value).lower() == base:
-            return True
-    if entry.get("index") == index:
-        return True
-    return False
+def _doi_key(doi) -> str:
+    return re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", "",
+                  str(doi or "").strip().casefold())
+
+
+def _match_manifest_entry(entry: dict, candidate: dict) -> bool:
+    candidate_doi = _doi_key(candidate["meta"].get("doi"))
+    entry_doi = _doi_key(entry.get("doi"))
+    if candidate_doi and entry_doi:
+        return candidate_doi == entry_doi
+    base = os.path.basename(candidate["path"]).casefold()
+    keys = ("path", "file", "filename", "material", "source_file")
+    return any(isinstance(entry.get(key), str)
+               and os.path.basename(entry[key]).casefold() == base for key in keys)
 
 
 def build_sources(discovery: dict) -> tuple[list[dict], list[str]]:
@@ -497,43 +510,70 @@ def build_sources(discovery: dict) -> tuple[list[dict], list[str]]:
                 "_rank": rank,
             })
 
-    # 2) paragraph JSON when no XML (or as an additional source)
-    parsed_ranks = {candidate.get("_rank") for candidate in candidates if candidate.get("paragraphs")}
-    for key, rank in (("primary_json", 0), ("secondary_json", 2), ("material_index", 1)):
+    # Prefer organizer paragraph IDs in explicitly indexed paper files.
+    for key, rank in (("primary_json", 0), ("secondary_json", 2)):
         path = discovery.get(key)
         if not path:
             continue
-        if candidates and key == "material_index":
-            # material.json is an aggregate index; keep it for cross-check only
-            continue
-        if rank in parsed_ranks:
-            notes.append("%s skipped: the same paper is already parsed from JATS"
-                         % os.path.basename(path))
-            continue
         try:
             parsed = parse_material_json(path)
-            parsed["_rank"] = rank
-            candidates.append(parsed)
-            parsed_ranks.add(rank)
         except KGError as exc:
             notes.append("unparsed material %s: %s" % (os.path.basename(path), exc))
+            continue
+        parsed["_rank"] = rank
+        doi = _doi_key(parsed["meta"].get("doi"))
+        matches = [c for c in candidates if
+                   (doi and doi == _doi_key(c["meta"].get("doi"))) or
+                   (c["_rank"] == rank and
+                    (not c["paragraphs"] or not doi or not c["meta"].get("doi")))]
+        if len(matches) == 1:
+            original = matches[0]
+            if original["paragraphs"] and not any(
+                p["paragraph_id_origin"] == "material_json_id" for p in parsed["paragraphs"]
+            ):
+                continue
+            parsed["meta"] = {**original["meta"], **parsed["meta"]}
+            candidates.remove(original)
+            notes.append("%s supplies paragraph anchors; audit XML: %s" %
+                         (os.path.basename(path), os.path.basename(original["path"])))
+        candidates.append(parsed)
 
-    # 3) any other *material*.json the case ships under a different name
-    parsed_dois = {(c.get("meta") or {}).get("doi") for c in candidates if c.get("paragraphs")}
+    # Aggregate records may fill missing papers; their root metadata is never inherited.
+    aggregate = discovery.get("material_index")
+    if aggregate:
+        try:
+            data = read_json(aggregate)
+            documents = _manifest_entries(data)
+            if not documents and not candidates:
+                documents = [data]
+            known = {_doi_key(c["meta"].get("doi")) for c in candidates if c["paragraphs"]}
+            for index, document in enumerate(documents):
+                if len(documents) > 1 and not _doi_key(document.get("doi")) and not document.get("source_id"):
+                    notes.append("aggregate document %d has no independent source identity" % (index + 1))
+                    continue
+                try:
+                    parsed = parse_material_json(aggregate, document)
+                except KGError as exc:
+                    notes.append("unparsed aggregate document %d: %s" % (index + 1, exc))
+                    continue
+                doi = _doi_key(parsed["meta"].get("doi"))
+                if doi and doi in known:
+                    continue
+                parsed["_rank"] = (0 if index == 0 else 2) if len(documents) > 1 else 1
+                candidates.append(parsed)
+                if doi:
+                    known.add(doi)
+        except KGError as exc:
+            notes.append("unparsed material %s: %s" % (os.path.basename(aggregate), exc))
+
     for path in discovery.get("material_json_extra") or []:
         try:
             parsed = parse_material_json(path)
         except KGError as exc:
             notes.append("unparsed material %s: %s" % (os.path.basename(path), exc))
             continue
-        doi = (parsed.get("meta") or {}).get("doi")
-        if doi and doi in parsed_dois:
-            notes.append("%s skipped: the same paper is already parsed" % os.path.basename(path))
-            continue
         parsed["_rank"] = 1
         candidates.append(parsed)
-        if doi:
-            parsed_dois.add(doi)
 
     if not candidates:
         if discovery["files"]["pdf"]:
@@ -543,26 +583,35 @@ def build_sources(discovery: dict) -> tuple[list[dict], list[str]]:
 
     sources: list[dict] = []
     used_ids: set[str] = set()
-    for index, cand in enumerate(candidates):
+    seen_dois: set[str] = set()
+    seen_files: set[str] = set()
+    for cand in sorted(candidates, key=lambda c: not bool(c["paragraphs"])):
         meta = dict(cand.get("meta") or {})
-        entry = None
-        for ent in entries:
-            if _match_manifest_entry(ent, cand["path"], index):
-                entry = ent
-                break
-        if entry is None and entries and index < len(entries):
-            entry = entries[index]
-        entry = entry or {}
+        matches = [entry for entry in entries if _match_manifest_entry(entry, cand)]
+        entry = matches[0] if len(matches) == 1 else {}
+        if len(matches) > 1:
+            notes.append("ambiguous manifest identity for %s" % os.path.basename(cand["path"]))
         doi = meta.get("doi") or entry.get("doi")
+        doi_key = _doi_key(doi)
+        digest = cand.get("sha256")
+        independent_id = meta.get("source_id") or entry.get("source_id") or entry.get("id")
+        if (doi_key and doi_key in seen_dois) or (not doi_key and not independent_id and digest in seen_files):
+            notes.append("%s skipped: the paper already has a source" % os.path.basename(cand["path"]))
+            continue
+        if doi_key:
+            seen_dois.add(doi_key)
+        if digest:
+            seen_files.add(digest)
         title = meta.get("title") or entry.get("title")
         authors = meta.get("authors") or entry.get("authors")
         license_val = meta.get("license") or entry.get("license")
         year = meta.get("year") or entry.get("year")
         journal = meta.get("journal") or entry.get("journal")
 
-        source_id = doi or entry.get("source_id") or entry.get("id") or (
+        source_id = doi_key or independent_id or (
             "src-" + (cand.get("sha256") or sha256_file(cand["path"]))[:12]
         )
+        source_id = str(source_id)
         if source_id in used_ids:
             source_id = source_id + "#%d" % (len(used_ids) + 1)
         used_ids.add(source_id)

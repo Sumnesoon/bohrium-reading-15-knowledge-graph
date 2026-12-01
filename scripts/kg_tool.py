@@ -204,6 +204,8 @@ def cmd_init(args) -> dict:
         "contract_fields": fields,
         "skill": {"name": "literature-knowledge-graph", "version": VERSION},
     }
+    for field in fields:
+        partial.setdefault(field, None)
     write_json(os.path.join(args.output, "result.json"), partial, indent=None)
     _save_state(args.work, stage="init", case_id=case.get("case_id"),
                 sources=len(sources), started_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
@@ -324,7 +326,7 @@ def _auto_queries(graph: dict) -> list[dict]:
             "id": "Q2",
             "question": "Which methods are connected to %s, and on what evidence?" % dataset["label"],
             "op": "neighbors",
-            "params": {"node": dataset["label"], "direction": "in"},
+            "params": {"node": dataset["id"], "direction": "in"},
         })
     else:
         specs.append(dict(DEFAULT_QUERY_SPECS[1], params={"node": "@dataset", "direction": "in"}))
@@ -336,9 +338,9 @@ def _auto_queries(graph: dict) -> list[dict]:
         adjacency.setdefault(edge["object"], set()).add(edge["subject"])
     label_of = {n["id"]: n["label"] for n in nodes}
     pair = None
-    for start_id in sorted(adjacency, key=lambda i: -len(adjacency[i])):
-        for mid in adjacency[start_id]:
-            for end in adjacency.get(mid, ()):
+    for start_id in sorted(adjacency, key=lambda i: (-len(adjacency[i]), i)):
+        for mid in sorted(adjacency[start_id]):
+            for end in sorted(adjacency.get(mid, ())):
                 if end != start_id and end not in adjacency[start_id]:
                     pair = (start_id, end)
                     break
@@ -351,14 +353,14 @@ def _auto_queries(graph: dict) -> list[dict]:
             "id": "Q3",
             "question": "How is %s connected to %s?" % (label_of.get(pair[0]), label_of.get(pair[1])),
             "op": "path",
-            "params": {"from": label_of.get(pair[0]), "to": label_of.get(pair[1]), "max_depth": 3},
+            "params": {"from": pair[0], "to": pair[1], "max_depth": 3},
         })
     elif method and dataset:
         specs.append({
             "id": "Q3",
             "question": "How is %s connected to %s?" % (method["label"], dataset["label"]),
             "op": "path",
-            "params": {"from": method["label"], "to": dataset["label"], "max_depth": 3},
+            "params": {"from": method["id"], "to": dataset["id"], "max_depth": 3},
         })
     specs.append({
         "id": "Q4",
@@ -377,7 +379,7 @@ def _auto_queries(graph: dict) -> list[dict]:
             "id": "Q6",
             "question": "Which evidence links the shared node %s to each paper?" % shared[0]["label"],
             "op": "by_label",
-            "params": {"label": shared[0]["label"]},
+            "params": {"label": shared[0]["id"]},
         })
     return specs
 
@@ -508,15 +510,29 @@ def cmd_finish(args) -> dict:
     result = _assemble(args, graph, sources, queries, validation, alignment, conflicts, figures)
     validation = kg_graph.validate(graph, sources, relation_vocab, entity_vocab,
                                    case.get("output_contract"), result, _registry(args.work))
+    write_json(os.path.join(args.work, "binding-report.json"), bind_report)
+    for issue in bind_report["errors"]:
+        result["uncertainty"].append({"kind": "binding_error", **issue})
+    if bind_report["repaired_quotes"]:
+        result["uncertainty"].append({"kind": "repaired_quotes_review",
+                                      "count": bind_report["repaired_quotes"]})
     result["validation"] = validation
     refreshed = kg_graph.export(graph, sources, args.output, alignment=alignment, queries=queries,
                                 conflicts=conflicts, validation=validation)
     result["artifacts"] = refreshed["artifacts"]
     result["summary"]["validation_errors"] = len(validation.get("errors") or [])
     result["summary"]["validation_warnings"] = len(validation.get("warnings") or [])
-    result["status"] = ("success" if validation["status"] == "pass" and
-                        sum(1 for q in queries if q.get("status") == "answered") >= 3 and
-                        all(s.get("status") == "parsed" for s in sources) else "partial")
+    if not any(s.get("status") == "parsed" for s in sources):
+        result["status"] = "unable"
+    elif (validation["status"] != "pass" or bind_report["errors"]
+          or any(s.get("status") != "parsed" for s in sources)):
+        result["status"] = "partial"
+    elif (len([q for q in queries if q.get("status") in ("answered", "empty")]) < 3
+          or any(q.get("status") in ("error", "undetermined") for q in queries)
+          or set(result["contract_unmapped"]) & set(kg_parse.contract_required(case.get("output_contract")))):
+        result["status"] = "partial"
+    else:
+        result["status"] = "success"
     write_json(os.path.join(args.output, "result.json"), result, indent=None)
     write_json(os.path.join(args.work, "validation.json"), validation)
     manifest = {
@@ -528,6 +544,8 @@ def cmd_finish(args) -> dict:
     for root, _dirs, names in os.walk(args.output):
         for name in sorted(names):
             path = os.path.join(root, name)
+            if path == os.path.join(args.output, "manifest.json"):
+                continue
             output_files.append({
                 "path": os.path.relpath(path, args.output).replace(os.sep, "/"),
                 "bytes": os.path.getsize(path),
@@ -661,15 +679,29 @@ def cmd_check(args) -> dict:
     root = args.package or SKILL_ROOT
     errors, warnings = [], []
     files = []
+    harbor = getattr(args, "harbor", False)
     for base, dirs, names in os.walk(root):
-        if ".git" in dirs:
-            dirs.remove(".git")
+        for dirname in dirs[:]:
+            path = os.path.join(base, dirname)
+            if os.path.islink(path):
+                errors.append({"check": "no_symlinks", "path": os.path.relpath(path, root)})
+                dirs.remove(dirname)
+            elif not harbor and dirname in (".git", "__pycache__"):
+                dirs.remove(dirname)
         for name in sorted(names):
             path = os.path.join(base, name)
             rel = os.path.relpath(path, root).replace(os.sep, "/")
             if os.path.islink(path):
                 errors.append({"check": "no_symlinks", "path": rel})
                 continue
+            if harbor:
+                if not name.lower().endswith((".md", ".py", ".json", ".txt")):
+                    errors.append({"check": "worker_extension", "path": rel})
+                try:
+                    with open(path, encoding="utf-8") as stream:
+                        stream.read()
+                except UnicodeDecodeError:
+                    errors.append({"check": "utf8", "path": rel})
             size = os.path.getsize(path)
             files.append({"path": rel, "bytes": size})
     text_files = [f for f in files if f["path"].lower().endswith(
@@ -697,7 +729,7 @@ def cmd_check(args) -> dict:
     for rel in py_files:
         try:
             compile(read_text(os.path.join(root, rel)), rel, "exec")
-        except SyntaxError as exc:
+        except (SyntaxError, UnicodeDecodeError) as exc:
             errors.append({"check": "python_syntax", "path": rel, "detail": str(exc)})
     if not py_files:
         warnings.append({"check": "python_scripts", "detail": "no .py file found"})
@@ -750,6 +782,7 @@ def build_parser() -> argparse.ArgumentParser:
     finish.set_defaults(func=cmd_finish)
     run.set_defaults(func=cmd_run)
     update.set_defaults(func=cmd_update)
+    check.add_argument("--harbor", action="store_true", help="Require worker-compatible UTF-8 text files")
     check.set_defaults(func=cmd_check)
     return parser
 
@@ -771,7 +804,7 @@ def main(argv=None) -> int:
                "traceback": traceback.format_exc().splitlines()[-6:]}, args.pretty)
         return 3
     _emit(payload, args.pretty)
-    return 0 if payload.get("status") in ("ok", "success", "partial", "fail") else 0
+    return 1 if args.func is cmd_check and payload["status"] != "ok" else 0
 
 
 if __name__ == "__main__":

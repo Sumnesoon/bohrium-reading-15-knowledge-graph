@@ -17,7 +17,7 @@ import unicodedata
 SKILL_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(SKILL_ROOT, "assets")
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 SCHEMA_VERSION = "kg-1.0"
 
 DEFAULT_ARTIFACTS = [
