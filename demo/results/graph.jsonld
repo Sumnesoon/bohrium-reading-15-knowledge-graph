@@ -1,0 +1,2536 @@
+{
+  "@context": {
+    "@vocab": "https://w3id.org/litkg/ontology#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "label": "https://w3id.org/litkg/ontology#label",
+    "sourceId": "https://w3id.org/litkg/ontology#sourceId",
+    "paragraphId": "https://w3id.org/litkg/ontology#paragraphId",
+    "quote": "https://w3id.org/litkg/ontology#quote"
+  },
+  "@graph": [
+    {
+      "@id": "https://w3id.org/litkg/node/E-0001",
+      "@type": "method",
+      "label": "PCRE",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "abstract-p001",
+          "quote": "To this end, we investigate a Prompt-Contrastive learning perspective for Relation Extraction under a zero-shot setting, namely PCRE.",
+          "charStart": 890,
+          "charEnd": 1023
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "abstract-p001",
+          "quote": "The experimental results show our PCRE method outperforms state-of-the-art baselines in zero-shot relation extraction.",
+          "charStart": 1478,
+          "charEnd": 1596
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec1-entropy-28-00069-p008",
+          "quote": "To mitigate these issues, in this paper, we propose a prompt-contrastive learning framework specifically designed for zero-shot relation extraction, namely PCRE.",
+          "charStart": 0,
+          "charEnd": 161
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec1-entropy-28-00069-p012",
+          "quote": "To guide our investigation, we formulate the following research questions (RQs):RQ1: Does our proposed PCRE method perform better than competing methods?RQ2: Is each newly designed objective useful for the overall performance of PCRE?RQ3: Is the proposed PCRE robust to different numbers of training instances?RQ4: Can PCRE generate more compact instance representations for classification?",
+          "charStart": 446,
+          "charEnd": 836
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec1-entropy-28-00069-p012",
+          "quote": "To guide our investigation, we formulate the following research questions (RQs):RQ1: Does our proposed PCRE method perform better than competing methods?RQ2: Is each newly designed objective useful for the overall performance of PCRE?RQ3: Is the proposed PCRE robust to different numbers of training instances?RQ4: Can PCRE generate more compact instance representations for classification?",
+          "charStart": 446,
+          "charEnd": 836
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0002",
+      "@type": "dataset",
+      "label": "TACRED",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "abstract-p001",
+          "quote": "In experiments with representative sentence-level relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8, the proposed method achieves F1-scores of 74.9%, 91.2%, and 90.5%, respectively, which are state-of-the-art performances.",
+          "charStart": 1452,
+          "charEnd": 1704
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "dataset-and-evaluation-measure-p024",
+          "quote": "The TACRED dataset includes dependency trees analyzed with the Stanford parser.",
+          "charStart": 447,
+          "charEnd": 526
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "dataset-and-evaluation-measure-p025",
+          "quote": "Re-TACRED: While TACRED is a dataset constructed through human annotation, it includes approximately 25% incorrect labels.",
+          "charStart": 0,
+          "charEnd": 122
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "dataset-and-evaluation-measure-p026",
+          "quote": "SemEval 2010 Task 8 dataset: Similar to TACRED, the SemEval 2010 Task 8 dataset is designed for sentence-level relation extraction.",
+          "charStart": 0,
+          "charEnd": 131
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "table-7",
+          "quote": "Performance comparison based on syntactic information utilization methods on the TACRED dataset.All models used the RoBERTa-base model as the encoder.",
+          "charStart": 0,
+          "charEnd": 150
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0004",
+      "@type": "metric",
+      "label": "F1",
+      "aliases": [
+        "F1 score",
+        "F1-score"
+      ],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "abstract-p001",
+          "quote": "In experiments with representative sentence-level relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8, the proposed method achieves F1-scores of 74.9%, 91.2%, and 90.5%, respectively, which are state-of-the-art performances.",
+          "charStart": 1452,
+          "charEnd": 1704
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "dataset-and-evaluation-measure-p028",
+          "quote": "To evaluate the experimental results, we adopt the standard micro precision (P), recall (R), and F1-score (F1).",
+          "charStart": 0,
+          "charEnd": 111
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "dataset-and-evaluation-measure-p028",
+          "quote": "To evaluate the experimental results, we adopt the standard micro precision (P), recall (R), and F1-score (F1).",
+          "charStart": 0,
+          "charEnd": 111
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "dataset-and-evaluation-measure-p028",
+          "quote": "To evaluate the experimental results, we adopt the standard micro precision (P), recall (R), and F1-score (F1).",
+          "charStart": 0,
+          "charEnd": 111
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "dataset-and-evaluation-measure-p028",
+          "quote": "All experimental results are obtained by averaging the results over five independent trials. \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} \\begin{eqnarray*}P= \\frac{#~of~correct~predict}{#~of~all~triple~in~the~model~predict} \\end{eqnarray*}\\end{document}P=#ofcorrectpredict#ofalltripleinthemodelpredict (14)\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} \\begin{eqnarray*}R= \\frac{#~of~correct~predict}{#~of~all~triple~in~the~dataset} \\end{eqnarray*}\\end{document}R=#ofcorrectpredict#ofalltripleinthedataset \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} \\begin{eqnarray*}F1= \\frac{2PR}{P+R} . \\end{eqnarray*}\\end{document}F1=2PRP+R.",
+          "charStart": 112,
+          "charEnd": 1291
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0005",
+      "@type": "dataset",
+      "label": "SemEval 2010 Task 8",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "abstract-p001",
+          "quote": "In experiments with representative sentence-level relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8, the proposed method achieves F1-scores of 74.9%, 91.2%, and 90.5%, respectively, which are state-of-the-art performances.",
+          "charStart": 1452,
+          "charEnd": 1704
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "table-1",
+          "quote": "Statistics about TACRED, Re-TACRED and SemEval 2010 Task 8.",
+          "charStart": 0,
+          "charEnd": 59
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "Due to its strong dependency on entity types, it has the drawback of being challenging to use when data lacks entity types or when a new entity type appears in the data (e.g., SemEval 2010 Task 8).",
+          "charStart": 2071,
+          "charEnd": 2268
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "table-5",
+          "quote": "Performance comparison between EDT and previous models on SemEval 2010 Task 8.",
+          "charStart": 0,
+          "charEnd": 78
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "conclusion-p048",
+          "quote": "The proposed method outperforms existing dependency-based methods on popular relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8.",
+          "charStart": 191,
+          "charEnd": 348
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0006",
+      "@type": "method",
+      "label": "EDT",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "fig-3",
+          "quote": "The overall architecture of the EDT based relation extraction model.",
+          "charStart": 0,
+          "charEnd": 68
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p031",
+          "quote": "Table 2 illustrates the relation extraction performance improvement from applying entity-centric dependency trees (EDT) to three of the most popular pre-trained language models: BERT (), ELECTRA (), and RoBERTa ().",
+          "charStart": 0,
+          "charEnd": 214
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p031",
+          "quote": "By using EDT, all models show performance improvements ranging from 0.4 to 1.7 points, with RoBERTa exhibiting the most noticeable performance improvement.",
+          "charStart": 265,
+          "charEnd": 420
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p031",
+          "quote": "Nevertheless, the performance observed with EDT indicates that EDT provides information beyond what language models can acquire alone.",
+          "charStart": 546,
+          "charEnd": 680
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p031",
+          "quote": "Nevertheless, the performance observed with EDT indicates that EDT provides information beyond what language models can acquire alone.",
+          "charStart": 546,
+          "charEnd": 680
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0007",
+      "@type": "method",
+      "label": "BERT",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "implementation-details-p029",
+          "quote": "We conduct experiments with three popular pre-trained language models: BERT (), ELECTRA (), and RoBERTa ().",
+          "charStart": 0,
+          "charEnd": 107
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p031",
+          "quote": "Table 2 illustrates the relation extraction performance improvement from applying entity-centric dependency trees (EDT) to three of the most popular pre-trained language models: BERT (), ELECTRA (), and RoBERTa ().",
+          "charStart": 0,
+          "charEnd": 214
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p035",
+          "quote": "LM-based methods: TRE (Transformer for Relation Extraction) (), Indicator-aware (), EPGNN (Entity Pair Graph based Neural Network) (), Entity-aware (), ERNIE (Enhanced language RepresentatioN with Informative Entities) (), KnowBERT (Knowledge enhanced Bidirectional Encoder Representation from Transformers) (), BERT-MTB (Bidirectional Encoder Representation from Transformers - Matching The Blanks) (), CP (), SpanBERT (Span Bidirectional Encoder Representation from Transformers) (), DeNERT-KG (Compound of Deep Q-Network, Named Entity Recognition, BERT, and Knowledge Graph) (), LUKE (Language Understanding with Knowledge-based Embeddings) (), Typed-marker (), RECENT (RElation Classification with ENtity Type restriction) (), DeepStruct (), GPT-RE (Chat Generative Pre-trained Transformers (ChatGPT) based Relation Extraction) ().",
+          "charStart": 0,
+          "charEnd": 835
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec1-entropy-28-00069-p006",
+          "quote": "In a notable study, Chen et al. successfully employ the pre-trained BERT model to encode relational instances and relation descriptions, respectively, and generate zero-shot predictions by matching their representations [].",
+          "charStart": 120,
+          "charEnd": 343
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot1-entropy-28-00069-p017",
+          "quote": "To make use of knowledge in pre-trained BERT model directly, Chen et al. propose a ZS-BERT model to handle zero-shot relation extraction via attribute representation learning [].",
+          "charStart": 0,
+          "charEnd": 178
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0008",
+      "@type": "method",
+      "label": "SDP",
+      "aliases": [
+        "shortest dependency path"
+      ],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "introduction-p002",
+          "quote": "Specifically, methods that utilize subtrees, such as shortest dependency path (SDP) and the lowest common ancestor (LCA), help in extracting syntactic relation information between entities expressed in a sentence more effectively (; ).",
+          "charStart": 634,
+          "charEnd": 869
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "introduction-p003",
+          "quote": "For example, in the first sentence, {Pauliina Miettinen, employee_of, Sky Blue FC} is represented by the SDP of the two entities.",
+          "charStart": 80,
+          "charEnd": 209
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "introduction-p003",
+          "quote": "In this case, we can easily extract the relation between entities using only SDP.",
+          "charStart": 210,
+          "charEnd": 291
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "introduction-p003",
+          "quote": "However, in the second sentence, crucial information for relation extraction is lost when only SDP are utilized.",
+          "charStart": 292,
+          "charEnd": 404
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "introduction-p003",
+          "quote": "In this case, the use of SDP alone might impede successful relation extraction.",
+          "charStart": 503,
+          "charEnd": 582
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0009",
+      "@type": "method",
+      "label": "AGGCN",
+      "aliases": [
+        "Attention Guided Graph Convolutional Network"
+      ],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p034",
+          "quote": "Dependency-based methods: C-GCN (Contextualized Graph Convolutional Network) (), AGGCN (Attention Guided Graph Convolutional Network) (), BT-LSTM (Bidirectional Tree-structured Long Short-term Memory) (), DPRI (Data Partition and Representation Integration) (), GMAN (Gated Multi-window Attention Network) (), DDT-REM (Relation Extraction Model with Dual Dependency Trees) (), MDR-GCN (Graph Convolutional Network with Multiple Dependency Representations) (), ADPGCN (Attention Dual-Path Graph Convolutional Network) (), DAGCN (Dual Attention Graph Convolutional Network) ()",
+          "charStart": 0,
+          "charEnd": 574
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "In dependency-based methods, CGCN and AGGCN are representative models using hard pruning and soft pruning, respectively.",
+          "charStart": 98,
+          "charEnd": 218
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "When comparing the two models, AGGCN demonstrates slightly better performance, with a 0.8 point improvement.",
+          "charStart": 219,
+          "charEnd": 327
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "The proposed method with EDT significantly outperforms AGGCN and exceeds the performance of all dependency-based methods.",
+          "charStart": 535,
+          "charEnd": 656
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "analysis-p044",
+          "quote": "Table 7 presents the experimental results applying the representative hard pruning method, C-GCN, and the soft pruning method, AGGCN, to the RoBERTa-base model for a fair comparison between dependency-based methods and the proposed method.",
+          "charStart": 0,
+          "charEnd": 239
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0010",
+      "@type": "dataset",
+      "label": "FewRel",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot1dot1-entropy-28-00069-p058",
+          "quote": "FewRel consists of relations primarily from Wikipedia biographies, covering person-related facts such as place of birth, employer, spouse, and education, containing 80 relations with 700 annotated instances per relation.",
+          "charStart": 0,
+          "charEnd": 220
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot1dot3-entropy-28-00069-p064",
+          "quote": "We vary the number of unseen relations in [15,20,30,40] for FewRel and [10,15,20] for TACRED.",
+          "charStart": 121,
+          "charEnd": 214
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "floats-p079",
+          "quote": "t-SNE [] visualization (a dimensionality reduction method for visualizing high-dimensional data) of instance representations for 10 randomly selected relations from FewRel [] (a widely used relation extraction benchmark).",
+          "charStart": 0,
+          "charEnd": 221
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot4-entropy-28-00069-p071",
+          "quote": "To be clear, Figure 4 only compares the F1 scores of PCRE with the two strongest competing methods among baselines, MTB and MultiPrompt, where we set the number of unseen relations to 40 and 20 for the FewRel and TACRED datasets, respectively.",
+          "charStart": 146,
+          "charEnd": 389
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "floats-p081",
+          "quote": "Ablation study on two dataset, (a) for FewRel and (b) for TACRED.",
+          "charStart": 0,
+          "charEnd": 65
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0011",
+      "@type": "method",
+      "label": "MultiPrompt",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot1dot3-entropy-28-00069-p063",
+          "quote": "Additionally, we employ prompt-based approaches as our competing methods, which can activate the internal knowledge in pre-trained language models for zero-shot relation extraction, including RelationPrompt [] and MultiPrompt [].",
+          "charStart": 460,
+          "charEnd": 689
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot2-entropy-28-00069-p066",
+          "quote": "(3) The strongest baseline is MultiPrompt which harnesses multiple prompt templates to assist high-quality instance representations.",
+          "charStart": 733,
+          "charEnd": 865
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot4-entropy-28-00069-p071",
+          "quote": "To be clear, Figure 4 only compares the F1 scores of PCRE with the two strongest competing methods among baselines, MTB and MultiPrompt, where we set the number of unseen relations to 40 and 20 for the FewRel and TACRED datasets, respectively.",
+          "charStart": 146,
+          "charEnd": 389
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot5-entropy-28-00069-p074",
+          "quote": "In this set of experiments, we select MultiPrompt as our competing method and generate instance representations of 10 unseen relations.",
+          "charStart": 307,
+          "charEnd": 442
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot5-entropy-28-00069-p075",
+          "quote": "As we observe from Figure 5a, the data points generated by MultiPrompt mingle among different clusters, especially for the blue points.",
+          "charStart": 0,
+          "charEnd": 135
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0013",
+      "@type": "method",
+      "label": "RoBERTa",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "implementation-details-p029",
+          "quote": "We conduct experiments with three popular pre-trained language models: BERT (), ELECTRA (), and RoBERTa ().",
+          "charStart": 0,
+          "charEnd": 107
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p031",
+          "quote": "Table 2 illustrates the relation extraction performance improvement from applying entity-centric dependency trees (EDT) to three of the most popular pre-trained language models: BERT (), ELECTRA (), and RoBERTa ().",
+          "charStart": 0,
+          "charEnd": 214
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p031",
+          "quote": "By using EDT, all models show performance improvements ranging from 0.4 to 1.7 points, with RoBERTa exhibiting the most noticeable performance improvement.",
+          "charStart": 265,
+          "charEnd": 420
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p031",
+          "quote": "Since the performance improvement is most pronounced with RoBERTa, comparisons with other models are conducted using the combination of RoBERTa and EDT.",
+          "charStart": 822,
+          "charEnd": 974
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p031",
+          "quote": "Since the performance improvement is most pronounced with RoBERTa, comparisons with other models are conducted using the combination of RoBERTa and EDT.",
+          "charStart": 822,
+          "charEnd": 974
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0014",
+      "@type": "dataset",
+      "label": "Re-TACRED",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "abstract-p001",
+          "quote": "In experiments with representative sentence-level relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8, the proposed method achieves F1-scores of 74.9%, 91.2%, and 90.5%, respectively, which are state-of-the-art performances.",
+          "charStart": 1452,
+          "charEnd": 1704
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "conclusion-p048",
+          "quote": "The proposed method outperforms existing dependency-based methods on popular relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8.",
+          "charStart": 191,
+          "charEnd": 348
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "introduction-p007",
+          "quote": "In experiments conducted using popular datasets for sentence-level relation extraction, such as TACRED, Re-TACRED, and SemEval-2010, we demonstrate the superiority of the proposed method.",
+          "charStart": 0,
+          "charEnd": 187
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "dataset-and-evaluation-measure-p023",
+          "quote": "To evaluate the proposed method, we select TACRED (), Re-TACRED () and SemEval 2010 Task 8 dataset ().",
+          "charStart": 0,
+          "charEnd": 102
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p033",
+          "quote": "We compare the results of the proposed method to those of previous models using the TACRED, Re-TACRED, and SemEval 2010 Task 8 datasets.",
+          "charStart": 0,
+          "charEnd": 136
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0015",
+      "@type": "method",
+      "label": "C-GCN",
+      "aliases": [
+        "Contextualized Graph Convolutional Network"
+      ],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p034",
+          "quote": "Dependency-based methods: C-GCN (Contextualized Graph Convolutional Network) (), AGGCN (Attention Guided Graph Convolutional Network) (), BT-LSTM (Bidirectional Tree-structured Long Short-term Memory) (), DPRI (Data Partition and Representation Integration) (), GMAN (Gated Multi-window Attention Network) (), DDT-REM (Relation Extraction Model with Dual Dependency Trees) (), MDR-GCN (Graph Convolutional Network with Multiple Dependency Representations) (), ADPGCN (Attention Dual-Path Graph Convolutional Network) (), DAGCN (Dual Attention Graph Convolutional Network) ()",
+          "charStart": 0,
+          "charEnd": 574
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "analysis-p044",
+          "quote": "Table 7 presents the experimental results applying the representative hard pruning method, C-GCN, and the soft pruning method, AGGCN, to the RoBERTa-base model for a fair comparison between dependency-based methods and the proposed method.",
+          "charStart": 0,
+          "charEnd": 239
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "analysis-p044",
+          "quote": "Compared to this baseline, C-GCN and AGGCN show performance improvements of 0.4 points and 0.7 points, respectively.",
+          "charStart": 390,
+          "charEnd": 506
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "analysis-p044",
+          "quote": "The performance difference between C-GCN and AGGCN is attributed to the utilization of lexical information.",
+          "charStart": 604,
+          "charEnd": 711
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "analysis-p044",
+          "quote": "Since C-GCN is based on hard pruning, it can overlook important lexical information crucial for relation extraction.",
+          "charStart": 712,
+          "charEnd": 828
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0016",
+      "@type": "method",
+      "label": "LCA",
+      "aliases": [
+        "lowest common ancestor"
+      ],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "introduction-p002",
+          "quote": "Specifically, methods that utilize subtrees, such as shortest dependency path (SDP) and the lowest common ancestor (LCA), help in extracting syntactic relation information between entities expressed in a sentence more effectively (; ).",
+          "charStart": 634,
+          "charEnd": 869
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "introduction-p006",
+          "quote": "The root node of the dependency tree or the LCA node between entities does not necessarily explain the relationship between the entities.",
+          "charStart": 861,
+          "charEnd": 998
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "related-work-p008",
+          "quote": "One such method is hard pruning, which focuses on subtrees between entities, such as SDP and LCA, to remove unnecessary noise from sentences and utilize only essential information for relation extraction. addressed the issue of irrelevant information in neural network models when subject and object entities are far apart by employing a convolutional neural network to learn robust relation representations from the SDP. proposed an end-to-end model that encodes subtrees pruned around the LCA using a recurrent neural network to jointly extract entities and relations. improved the pruning method centered on the SDP and used it as input for a graph convolutional network to capture information necessary for relation extraction.",
+          "charStart": 139,
+          "charEnd": 870
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "related-work-p008",
+          "quote": "One such method is hard pruning, which focuses on subtrees between entities, such as SDP and LCA, to remove unnecessary noise from sentences and utilize only essential information for relation extraction. addressed the issue of irrelevant information in neural network models when subject and object entities are far apart by employing a convolutional neural network to learn robust relation representations from the SDP. proposed an end-to-end model that encodes subtrees pruned around the LCA using a recurrent neural network to jointly extract entities and relations. improved the pruning method centered on the SDP and used it as input for a graph convolutional network to capture information necessary for relation extraction.",
+          "charStart": 139,
+          "charEnd": 870
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "analysis-p046",
+          "quote": "The attention weights are mainly distributed on words such as ‘looked’ (the LCA of the two entities), ‘father,’ and ‘daughter’ (information necessary for relation extraction).",
+          "charStart": 1132,
+          "charEnd": 1307
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0017",
+      "@type": "method",
+      "label": "SDA",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "table-2",
+          "quote": "Performance comparison according to whether or not the entity-centric dependency tree is applied on TACRED.“w/o EDT” refers to the performance with all layers related to EDT removed (GAT, SDA), while “w/ EDT” refers to after applying EDT.",
+          "charStart": 0,
+          "charEnd": 238
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "analysis-p042",
+          "quote": "The F1 score dropped by 0.8 points when we removed the SDA, resulting in an F1 score of 72.4%.",
+          "charStart": 250,
+          "charEnd": 344
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "analysis-p042",
+          "quote": "This indicates that the SDA significantly contributes to acquiring syntactic information from the entity-centric dependency trees.",
+          "charStart": 345,
+          "charEnd": 475
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "analysis-p042",
+          "quote": "When both GAT and SDA are removed, the performance drops by 1.7 points.",
+          "charStart": 476,
+          "charEnd": 547
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "table-6",
+          "quote": "An ablation study for the proposed method using TACRED.GAT denotes the graph attention network for lexical information, SDA denotes the syntactic distance attention for syntactic information.",
+          "charStart": 0,
+          "charEnd": 191
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0018",
+      "@type": "method",
+      "label": "DeepStruct",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p035",
+          "quote": "LM-based methods: TRE (Transformer for Relation Extraction) (), Indicator-aware (), EPGNN (Entity Pair Graph based Neural Network) (), Entity-aware (), ERNIE (Enhanced language RepresentatioN with Informative Entities) (), KnowBERT (Knowledge enhanced Bidirectional Encoder Representation from Transformers) (), BERT-MTB (Bidirectional Encoder Representation from Transformers - Matching The Blanks) (), CP (), SpanBERT (Span Bidirectional Encoder Representation from Transformers) (), DeNERT-KG (Compound of Deep Q-Network, Named Entity Recognition, BERT, and Knowledge Graph) (), LUKE (Language Understanding with Knowledge-based Embeddings) (), Typed-marker (), RECENT (RElation Classification with ENtity Type restriction) (), DeepStruct (), GPT-RE (Chat Generative Pre-trained Transformers (ChatGPT) based Relation Extraction) ().",
+          "charStart": 0,
+          "charEnd": 835
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "However, We find that the proposed method shows lower performance than RECENT and DeepStruct.",
+          "charStart": 1874,
+          "charEnd": 1967
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "In the case of DeepStruct, a model with 10 billion parameters is used, and additional data is also utilized.",
+          "charStart": 2269,
+          "charEnd": 2377
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "Therefore, the high performance of DeepStruct is due to the large parameter size and the use of extra data.",
+          "charStart": 2378,
+          "charEnd": 2485
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0019",
+      "@type": "method",
+      "label": "GAT",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "table-2",
+          "quote": "Performance comparison according to whether or not the entity-centric dependency tree is applied on TACRED.“w/o EDT” refers to the performance with all layers related to EDT removed (GAT, SDA), while “w/ EDT” refers to after applying EDT.",
+          "charStart": 0,
+          "charEnd": 238
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "analysis-p042",
+          "quote": "We found that the GAT contributes to an improvement of 0.3 points, as it effectively acquires overall lexical information.",
+          "charStart": 127,
+          "charEnd": 249
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "analysis-p042",
+          "quote": "When both GAT and SDA are removed, the performance drops by 1.7 points.",
+          "charStart": 476,
+          "charEnd": 547
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "table-6",
+          "quote": "An ablation study for the proposed method using TACRED.GAT denotes the graph attention network for lexical information, SDA denotes the syntactic distance attention for syntactic information.",
+          "charStart": 0,
+          "charEnd": 191
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0021",
+      "@type": "method",
+      "label": "LUKE",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p035",
+          "quote": "LM-based methods: TRE (Transformer for Relation Extraction) (), Indicator-aware (), EPGNN (Entity Pair Graph based Neural Network) (), Entity-aware (), ERNIE (Enhanced language RepresentatioN with Informative Entities) (), KnowBERT (Knowledge enhanced Bidirectional Encoder Representation from Transformers) (), BERT-MTB (Bidirectional Encoder Representation from Transformers - Matching The Blanks) (), CP (), SpanBERT (Span Bidirectional Encoder Representation from Transformers) (), DeNERT-KG (Compound of Deep Q-Network, Named Entity Recognition, BERT, and Knowledge Graph) (), LUKE (Language Understanding with Knowledge-based Embeddings) (), Typed-marker (), RECENT (RElation Classification with ENtity Type restriction) (), DeepStruct (), GPT-RE (Chat Generative Pre-trained Transformers (ChatGPT) based Relation Extraction) ().",
+          "charStart": 0,
+          "charEnd": 835
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "In some cases, our model outperforms the other models with extra training data which are ERNIE, LUKE, Know-BERT, DeNERT and BERT-MTB.",
+          "charStart": 1337,
+          "charEnd": 1470
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "Even the EDT RoBERTa-base model outperforms LUKE by 0.5 points despite being smaller in scale.",
+          "charStart": 1471,
+          "charEnd": 1565
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "The LUKE model additionally fine-tunes the RoBERTa large model (340M) with a large amount of entity-annotated corpus obtained from Wikipedia.",
+          "charStart": 1566,
+          "charEnd": 1707
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0022",
+      "@type": "method",
+      "label": "ZS-BERT",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot1-entropy-28-00069-p017",
+          "quote": "To make use of knowledge in pre-trained BERT model directly, Chen et al. propose a ZS-BERT model to handle zero-shot relation extraction via attribute representation learning [].",
+          "charStart": 0,
+          "charEnd": 178
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot1-entropy-28-00069-p017",
+          "quote": "The representations for instances and relation descriptions can be derived from the BERT model, and ZS-BERT learns to match instance representations with description representations.",
+          "charStart": 179,
+          "charEnd": 361
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot1dot3-entropy-28-00069-p063",
+          "quote": "Two representation-based methods ZS-BERT [] and MTB [] are employed for comparison, which predict the relation by searching the closest description to an instance.",
+          "charStart": 296,
+          "charEnd": 459
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot2-entropy-28-00069-p066",
+          "quote": "ZS-BERT and MTB generate instance representations without taking the prompt as input, resulting in them failing to make full use of the knowledge in pre-trained language models.",
+          "charStart": 555,
+          "charEnd": 732
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0023",
+      "@type": "method",
+      "label": "BERT-MTB",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p035",
+          "quote": "LM-based methods: TRE (Transformer for Relation Extraction) (), Indicator-aware (), EPGNN (Entity Pair Graph based Neural Network) (), Entity-aware (), ERNIE (Enhanced language RepresentatioN with Informative Entities) (), KnowBERT (Knowledge enhanced Bidirectional Encoder Representation from Transformers) (), BERT-MTB (Bidirectional Encoder Representation from Transformers - Matching The Blanks) (), CP (), SpanBERT (Span Bidirectional Encoder Representation from Transformers) (), DeNERT-KG (Compound of Deep Q-Network, Named Entity Recognition, BERT, and Knowledge Graph) (), LUKE (Language Understanding with Knowledge-based Embeddings) (), Typed-marker (), RECENT (RElation Classification with ENtity Type restriction) (), DeepStruct (), GPT-RE (Chat Generative Pre-trained Transformers (ChatGPT) based Relation Extraction) ().",
+          "charStart": 0,
+          "charEnd": 835
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "In some cases, our model outperforms the other models with extra training data which are ERNIE, LUKE, Know-BERT, DeNERT and BERT-MTB.",
+          "charStart": 1337,
+          "charEnd": 1470
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p040",
+          "quote": "Similar to experiments on other datasets, the proposed method shows higher performance than models that use additional datasets, such as KnowBERT and BERT-MTB.",
+          "charStart": 415,
+          "charEnd": 574
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0024",
+      "@type": "method",
+      "label": "ERNIE",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p035",
+          "quote": "LM-based methods: TRE (Transformer for Relation Extraction) (), Indicator-aware (), EPGNN (Entity Pair Graph based Neural Network) (), Entity-aware (), ERNIE (Enhanced language RepresentatioN with Informative Entities) (), KnowBERT (Knowledge enhanced Bidirectional Encoder Representation from Transformers) (), BERT-MTB (Bidirectional Encoder Representation from Transformers - Matching The Blanks) (), CP (), SpanBERT (Span Bidirectional Encoder Representation from Transformers) (), DeNERT-KG (Compound of Deep Q-Network, Named Entity Recognition, BERT, and Knowledge Graph) (), LUKE (Language Understanding with Knowledge-based Embeddings) (), Typed-marker (), RECENT (RElation Classification with ENtity Type restriction) (), DeepStruct (), GPT-RE (Chat Generative Pre-trained Transformers (ChatGPT) based Relation Extraction) ().",
+          "charStart": 0,
+          "charEnd": 835
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "Particularly, when compared with models using base-scale language models such as TRE, ERNIE, CP, Know-BERT, and DeNERT, the EDT RoBERTa-base model of the same scale achieves the highest performance.",
+          "charStart": 1138,
+          "charEnd": 1336
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "In some cases, our model outperforms the other models with extra training data which are ERNIE, LUKE, Know-BERT, DeNERT and BERT-MTB.",
+          "charStart": 1337,
+          "charEnd": 1470
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0025",
+      "@type": "method",
+      "label": "GMAN",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p034",
+          "quote": "Dependency-based methods: C-GCN (Contextualized Graph Convolutional Network) (), AGGCN (Attention Guided Graph Convolutional Network) (), BT-LSTM (Bidirectional Tree-structured Long Short-term Memory) (), DPRI (Data Partition and Representation Integration) (), GMAN (Gated Multi-window Attention Network) (), DDT-REM (Relation Extraction Model with Dual Dependency Trees) (), MDR-GCN (Graph Convolutional Network with Multiple Dependency Representations) (), ADPGCN (Attention Dual-Path Graph Convolutional Network) (), DAGCN (Dual Attention Graph Convolutional Network) ()",
+          "charStart": 0,
+          "charEnd": 574
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p040",
+          "quote": "Among dependency-based methods, GMAN, like the proposed method, utilizes information from the dependency tree in conjunction with the language model.",
+          "charStart": 160,
+          "charEnd": 309
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p040",
+          "quote": "GMAN also demonstrates higher performance than most LM-based methods on the SemEval 2010 Task 8 dataset.",
+          "charStart": 310,
+          "charEnd": 414
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0026",
+      "@type": "method",
+      "label": "GPT-RE",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p035",
+          "quote": "LM-based methods: TRE (Transformer for Relation Extraction) (), Indicator-aware (), EPGNN (Entity Pair Graph based Neural Network) (), Entity-aware (), ERNIE (Enhanced language RepresentatioN with Informative Entities) (), KnowBERT (Knowledge enhanced Bidirectional Encoder Representation from Transformers) (), BERT-MTB (Bidirectional Encoder Representation from Transformers - Matching The Blanks) (), CP (), SpanBERT (Span Bidirectional Encoder Representation from Transformers) (), DeNERT-KG (Compound of Deep Q-Network, Named Entity Recognition, BERT, and Knowledge Graph) (), LUKE (Language Understanding with Knowledge-based Embeddings) (), Typed-marker (), RECENT (RElation Classification with ENtity Type restriction) (), DeepStruct (), GPT-RE (Chat Generative Pre-trained Transformers (ChatGPT) based Relation Extraction) ().",
+          "charStart": 0,
+          "charEnd": 835
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p040",
+          "quote": "Compared to TACRED, the performance of GPT-RE has improved significantly on SemEval.",
+          "charStart": 1191,
+          "charEnd": 1275
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p040",
+          "quote": "GPT-RE is a model based on GPT-3 ().",
+          "charStart": 1276,
+          "charEnd": 1312
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0027",
+      "@type": "method",
+      "label": "MTB",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot1dot3-entropy-28-00069-p063",
+          "quote": "Two representation-based methods ZS-BERT [] and MTB [] are employed for comparison, which predict the relation by searching the closest description to an instance.",
+          "charStart": 296,
+          "charEnd": 459
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot2-entropy-28-00069-p066",
+          "quote": "ZS-BERT and MTB generate instance representations without taking the prompt as input, resulting in them failing to make full use of the knowledge in pre-trained language models.",
+          "charStart": 555,
+          "charEnd": 732
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot4-entropy-28-00069-p071",
+          "quote": "To be clear, Figure 4 only compares the F1 scores of PCRE with the two strongest competing methods among baselines, MTB and MultiPrompt, where we set the number of unseen relations to 40 and 20 for the FewRel and TACRED datasets, respectively.",
+          "charStart": 146,
+          "charEnd": 389
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0028",
+      "@type": "method",
+      "label": "RoBERTa-base",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "analysis-p044",
+          "quote": "Table 7 presents the experimental results applying the representative hard pruning method, C-GCN, and the soft pruning method, AGGCN, to the RoBERTa-base model for a fair comparison between dependency-based methods and the proposed method.",
+          "charStart": 0,
+          "charEnd": 239
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "analysis-p044",
+          "quote": "The ‘w/o dependency tree’ indicates the performance of using only the RoBERTa-base model for relation extraction without utilizing a dependency tree.",
+          "charStart": 240,
+          "charEnd": 389
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "table-7",
+          "quote": "Performance comparison based on syntactic information utilization methods on the TACRED dataset.All models used the RoBERTa-base model as the encoder.",
+          "charStart": 0,
+          "charEnd": 150
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0029",
+      "@type": "metric",
+      "label": "NMI",
+      "aliases": [
+        "Normalized Mutual Information"
+      ],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot1dot2-entropy-28-00069-p062",
+          "quote": "To comprehensively compare the performance of baselines and our proposal, we also use the NMI indicator to measure the shared information between the predicted relations and the ground truths.",
+          "charStart": 85,
+          "charEnd": 277
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "floats-p079",
+          "quote": "The higher Normalized Mutual Information (NMI) score in (b) further confirms improved clustering quality.",
+          "charStart": 487,
+          "charEnd": 592
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0030",
+      "@type": "dataset",
+      "label": "KnowBERT",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p035",
+          "quote": "LM-based methods: TRE (Transformer for Relation Extraction) (), Indicator-aware (), EPGNN (Entity Pair Graph based Neural Network) (), Entity-aware (), ERNIE (Enhanced language RepresentatioN with Informative Entities) (), KnowBERT (Knowledge enhanced Bidirectional Encoder Representation from Transformers) (), BERT-MTB (Bidirectional Encoder Representation from Transformers - Matching The Blanks) (), CP (), SpanBERT (Span Bidirectional Encoder Representation from Transformers) (), DeNERT-KG (Compound of Deep Q-Network, Named Entity Recognition, BERT, and Knowledge Graph) (), LUKE (Language Understanding with Knowledge-based Embeddings) (), Typed-marker (), RECENT (RElation Classification with ENtity Type restriction) (), DeepStruct (), GPT-RE (Chat Generative Pre-trained Transformers (ChatGPT) based Relation Extraction) ().",
+          "charStart": 0,
+          "charEnd": 835
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p040",
+          "quote": "Similar to experiments on other datasets, the proposed method shows higher performance than models that use additional datasets, such as KnowBERT and BERT-MTB.",
+          "charStart": 415,
+          "charEnd": 574
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0031",
+      "@type": "dataset",
+      "label": "Penn Treebank",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "dataset-and-evaluation-measure-p027",
+          "quote": "The Stanford parser achieves an unlabeled attachment score (UAS) of 91.7% and a labeled attachment score (LAS) of 89.5% on the Penn Treebank dataset ().",
+          "charStart": 0,
+          "charEnd": 152
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0032",
+      "@type": "method",
+      "label": "ADPGCN",
+      "aliases": [
+        "Attention Dual-Path Graph Convolutional Network"
+      ],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p034",
+          "quote": "Dependency-based methods: C-GCN (Contextualized Graph Convolutional Network) (), AGGCN (Attention Guided Graph Convolutional Network) (), BT-LSTM (Bidirectional Tree-structured Long Short-term Memory) (), DPRI (Data Partition and Representation Integration) (), GMAN (Gated Multi-window Attention Network) (), DDT-REM (Relation Extraction Model with Dual Dependency Trees) (), MDR-GCN (Graph Convolutional Network with Multiple Dependency Representations) (), ADPGCN (Attention Dual-Path Graph Convolutional Network) (), DAGCN (Dual Attention Graph Convolutional Network) ()",
+          "charStart": 0,
+          "charEnd": 574
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0033",
+      "@type": "method",
+      "label": "ATL",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "relation-extraction-model-p022",
+          "quote": "To effectively differentiate them, we train the proposed method using the adapted thresholding loss (ATL) of .",
+          "charStart": 1382,
+          "charEnd": 1492
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "relation-extraction-model-p022",
+          "quote": "The ATL is as follows: (11)\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} \\begin{eqnarray*}{L}_{p}=-\\sum _{{r}_{p}\\in {P}_{T}} \\frac{\\exp \\nolimits (logi{t}_{{r}_{p}})}{\\sum _{{r}^{{^{\\prime}}}\\in {P}_{T}\\cup \\{ TH\\} }\\exp \\nolimits (logi{t}_{{r}^{{^{\\prime}}}})} \\end{eqnarray*}\\end{document}Lp=−∑rp∈PT explogitrp∑r′∈PT∪THexplogitr′ (12)\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} \\begin{eqnarray*}{L}_{n}=-\\log \\nolimits ( \\frac{\\exp \\nolimits (logi{t}_{TH})}{\\sum _{{r}^{{^{\\prime}}}\\in {N}_{T}\\cup \\{ TH\\} }\\exp \\nolimits (logi{t}_{{r}^{{^{\\prime}}}})} )\\end{eqnarray*}\\end{document}Ln=−logexplogitTH∑r′∈NT∪THexplogitr′ (13)\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} \\begin{eqnarray*}L={L}_{p}+{L}_{n}\\end{eqnarray*}\\end{document}L=Lp+Ln where Lp is a loss function between positive label logit and a threshold logit, and Ln is a loss function between negative label logit and a threshold logit.",
+          "charStart": 1493,
+          "charEnd": 2945
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0034",
+      "@type": "method",
+      "label": "ChatGPT",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "related-work-p010",
+          "quote": "Recently, with the increasing prominence of large language models (LLMs) such as ChatGPT (; ) in various natural language processing fields, relation extraction methods leveraging these models have also been proposed.",
+          "charStart": 1318,
+          "charEnd": 1535
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p035",
+          "quote": "LM-based methods: TRE (Transformer for Relation Extraction) (), Indicator-aware (), EPGNN (Entity Pair Graph based Neural Network) (), Entity-aware (), ERNIE (Enhanced language RepresentatioN with Informative Entities) (), KnowBERT (Knowledge enhanced Bidirectional Encoder Representation from Transformers) (), BERT-MTB (Bidirectional Encoder Representation from Transformers - Matching The Blanks) (), CP (), SpanBERT (Span Bidirectional Encoder Representation from Transformers) (), DeNERT-KG (Compound of Deep Q-Network, Named Entity Recognition, BERT, and Knowledge Graph) (), LUKE (Language Understanding with Knowledge-based Embeddings) (), Typed-marker (), RECENT (RElation Classification with ENtity Type restriction) (), DeepStruct (), GPT-RE (Chat Generative Pre-trained Transformers (ChatGPT) based Relation Extraction) ().",
+          "charStart": 0,
+          "charEnd": 835
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0035",
+      "@type": "method",
+      "label": "CP",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p035",
+          "quote": "LM-based methods: TRE (Transformer for Relation Extraction) (), Indicator-aware (), EPGNN (Entity Pair Graph based Neural Network) (), Entity-aware (), ERNIE (Enhanced language RepresentatioN with Informative Entities) (), KnowBERT (Knowledge enhanced Bidirectional Encoder Representation from Transformers) (), BERT-MTB (Bidirectional Encoder Representation from Transformers - Matching The Blanks) (), CP (), SpanBERT (Span Bidirectional Encoder Representation from Transformers) (), DeNERT-KG (Compound of Deep Q-Network, Named Entity Recognition, BERT, and Knowledge Graph) (), LUKE (Language Understanding with Knowledge-based Embeddings) (), Typed-marker (), RECENT (RElation Classification with ENtity Type restriction) (), DeepStruct (), GPT-RE (Chat Generative Pre-trained Transformers (ChatGPT) based Relation Extraction) ().",
+          "charStart": 0,
+          "charEnd": 835
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "Particularly, when compared with models using base-scale language models such as TRE, ERNIE, CP, Know-BERT, and DeNERT, the EDT RoBERTa-base model of the same scale achieves the highest performance.",
+          "charStart": 1138,
+          "charEnd": 1336
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0036",
+      "@type": "method",
+      "label": "DAGCN",
+      "aliases": [
+        "Dual Attention Graph Convolutional Network"
+      ],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p034",
+          "quote": "Dependency-based methods: C-GCN (Contextualized Graph Convolutional Network) (), AGGCN (Attention Guided Graph Convolutional Network) (), BT-LSTM (Bidirectional Tree-structured Long Short-term Memory) (), DPRI (Data Partition and Representation Integration) (), GMAN (Gated Multi-window Attention Network) (), DDT-REM (Relation Extraction Model with Dual Dependency Trees) (), MDR-GCN (Graph Convolutional Network with Multiple Dependency Representations) (), ADPGCN (Attention Dual-Path Graph Convolutional Network) (), DAGCN (Dual Attention Graph Convolutional Network) ()",
+          "charStart": 0,
+          "charEnd": 574
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0037",
+      "@type": "method",
+      "label": "DeNERT",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "Particularly, when compared with models using base-scale language models such as TRE, ERNIE, CP, Know-BERT, and DeNERT, the EDT RoBERTa-base model of the same scale achieves the highest performance.",
+          "charStart": 1138,
+          "charEnd": 1336
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "In some cases, our model outperforms the other models with extra training data which are ERNIE, LUKE, Know-BERT, DeNERT and BERT-MTB.",
+          "charStart": 1337,
+          "charEnd": 1470
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0038",
+      "@type": "method",
+      "label": "EDT RoBERTa-base",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "Particularly, when compared with models using base-scale language models such as TRE, ERNIE, CP, Know-BERT, and DeNERT, the EDT RoBERTa-base model of the same scale achieves the highest performance.",
+          "charStart": 1138,
+          "charEnd": 1336
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "Even the EDT RoBERTa-base model outperforms LUKE by 0.5 points despite being smaller in scale.",
+          "charStart": 1471,
+          "charEnd": 1565
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0039",
+      "@type": "method",
+      "label": "ELECTRA",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "implementation-details-p029",
+          "quote": "We conduct experiments with three popular pre-trained language models: BERT (), ELECTRA (), and RoBERTa ().",
+          "charStart": 0,
+          "charEnd": 107
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p031",
+          "quote": "Table 2 illustrates the relation extraction performance improvement from applying entity-centric dependency trees (EDT) to three of the most popular pre-trained language models: BERT (), ELECTRA (), and RoBERTa ().",
+          "charStart": 0,
+          "charEnd": 214
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0040",
+      "@type": "method",
+      "label": "ESIM",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot1dot3-entropy-28-00069-p063",
+          "quote": "Among the baselines, some methods convert ZSRE into other task formulations, including a text entailment-based model ESIM [] and a reading comprehension-based model QARE [].",
+          "charStart": 122,
+          "charEnd": 295
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot2-entropy-28-00069-p066",
+          "quote": "(2) The two baselines which define ZSRE as other task formulations, ESIM and QARE, generate unsatisfactory performance due to the divergence in task formulations.",
+          "charStart": 392,
+          "charEnd": 554
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0041",
+      "@type": "method",
+      "label": "FNN",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "relation-extraction-model-p021",
+          "quote": "The attention layer can be expressed as follows: (5)\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} \\begin{eqnarray*}u=\\sum _{t=0}^{T}{\\beta }_{t}{h}_{t}\\end{eqnarray*}\\end{document}u= ∑t=0Tβtht (6)\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} \\begin{eqnarray*}{\\beta }_{i}= \\frac{{\\beta }_{i}^{sbj}\\times {\\beta }_{i}^{obj}}{\\sum _{t=0}^{T}({\\beta }_{t}^{sbj}\\times {\\beta }_{t}^{obj})} \\end{eqnarray*}\\end{document}βi=βisbj×βiobj ∑t=0Tβtsbj×βtobj (7)\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} \\begin{eqnarray*}{\\beta }_{i}^{e}= \\frac{\\exp \\nolimits ({s}_{i}^{e})}{\\sum _{t=0}^{T}\\exp \\nolimits ({s}_{t}^{e})} \\end{eqnarray*}\\end{document}βie=expsie∑t=0T expste (8)\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} \\begin{eqnarray*}{s}_{i}^{e}=\\sigma ({z}_{i}^{e}{W}_{\\beta }+{b}_{\\beta })\\end{eqnarray*}\\end{document}sie=σzieWβ+bβ where \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} ${s}_{i}^{e}$\\end{document}sie is calculated using \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} ${z}_{i}^{e}$\\end{document}zie as input to a feed-forward neural network (FNN) layer. \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} ${z}_{i}^{e}$\\end{document}zie is the embedding vector for the syntactic distance between entity e and the ith word.",
+          "charStart": 177,
+          "charEnd": 2685
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "implementation-details-p029",
+          "quote": "We apply a dropout of 0.1 to all the transformer and FNN layers.",
+          "charStart": 446,
+          "charEnd": 510
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0042",
+      "@type": "method",
+      "label": "GPT-3",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p040",
+          "quote": "GPT-RE is a model based on GPT-3 ().",
+          "charStart": 1276,
+          "charEnd": 1312
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p040",
+          "quote": "Considering the massive number of parameters in GPT-3 (175 billion parameters), it is clear that this approach lacks consistency and efficiency.",
+          "charStart": 1313,
+          "charEnd": 1457
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0043",
+      "@type": "method",
+      "label": "Know-BERT",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "Particularly, when compared with models using base-scale language models such as TRE, ERNIE, CP, Know-BERT, and DeNERT, the EDT RoBERTa-base model of the same scale achieves the highest performance.",
+          "charStart": 1138,
+          "charEnd": 1336
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "In some cases, our model outperforms the other models with extra training data which are ERNIE, LUKE, Know-BERT, DeNERT and BERT-MTB.",
+          "charStart": 1337,
+          "charEnd": 1470
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0044",
+      "@type": "method",
+      "label": "LDCL",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec4dot2dot3-entropy-28-00069-p052",
+          "quote": "For a mini-batch of samples, each data point is trained by pulling close to its target relation representation and pushing apart from negative relation representations.(10)LDCL=−logexp(sim(hi,rj)/τ)∑k=1nexp(sim(hi,rk)/τ).",
+          "charStart": 345,
+          "charEnd": 566
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec4dot2dot3-entropy-28-00069-p053",
+          "quote": "Finally, to learn both seen relational semantics and compact instance embeddings, we jointly optimize ZSRE model M with the cross-entropy loss and two contrastive losses in a weighted manner:(11)Lnew=λ1·LCE+λ2·LICL+λ3·LDCL, where λ1, λ2, and λ3 are three weights for different constitute losses.",
+          "charStart": 0,
+          "charEnd": 295
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0046",
+      "@type": "method",
+      "label": "QARE",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot1dot3-entropy-28-00069-p063",
+          "quote": "Among the baselines, some methods convert ZSRE into other task formulations, including a text entailment-based model ESIM [] and a reading comprehension-based model QARE [].",
+          "charStart": 122,
+          "charEnd": 295
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot2-entropy-28-00069-p066",
+          "quote": "(2) The two baselines which define ZSRE as other task formulations, ESIM and QARE, generate unsatisfactory performance due to the divergence in task formulations.",
+          "charStart": 392,
+          "charEnd": 554
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0047",
+      "@type": "method",
+      "label": "TRE",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p035",
+          "quote": "LM-based methods: TRE (Transformer for Relation Extraction) (), Indicator-aware (), EPGNN (Entity Pair Graph based Neural Network) (), Entity-aware (), ERNIE (Enhanced language RepresentatioN with Informative Entities) (), KnowBERT (Knowledge enhanced Bidirectional Encoder Representation from Transformers) (), BERT-MTB (Bidirectional Encoder Representation from Transformers - Matching The Blanks) (), CP (), SpanBERT (Span Bidirectional Encoder Representation from Transformers) (), DeNERT-KG (Compound of Deep Q-Network, Named Entity Recognition, BERT, and Knowledge Graph) (), LUKE (Language Understanding with Knowledge-based Embeddings) (), Typed-marker (), RECENT (RElation Classification with ENtity Type restriction) (), DeepStruct (), GPT-RE (Chat Generative Pre-trained Transformers (ChatGPT) based Relation Extraction) ().",
+          "charStart": 0,
+          "charEnd": 835
+        },
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "Particularly, when compared with models using base-scale language models such as TRE, ERNIE, CP, Know-BERT, and DeNERT, the EDT RoBERTa-base model of the same scale achieves the highest performance.",
+          "charStart": 1138,
+          "charEnd": 1336
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0048",
+      "@type": "metric",
+      "label": "LAS",
+      "aliases": [
+        "labeled attachment score"
+      ],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "dataset-and-evaluation-measure-p027",
+          "quote": "The Stanford parser achieves an unlabeled attachment score (UAS) of 91.7% and a labeled attachment score (LAS) of 89.5% on the Penn Treebank dataset ().",
+          "charStart": 0,
+          "charEnd": 152
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0049",
+      "@type": "metric",
+      "label": "MAP",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "fig-4",
+          "quote": "Heat map visualizing attention weights.The red and blue fonts denote the subject and object entities, respectively.",
+          "charStart": 0,
+          "charEnd": 115
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec3dot2-entropy-28-00069-p030",
+          "quote": "Instead of using handcrafted verbalizers, we map each seen relation to a learnable virtual token.",
+          "charStart": 56,
+          "charEnd": 153
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0050",
+      "@type": "researcher",
+      "label": "Chen et al.",
+      "aliases": [
+        "Chen"
+      ],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec1-entropy-28-00069-p006",
+          "quote": "In a notable study, Chen et al. successfully employ the pre-trained BERT model to encode relational instances and relation descriptions, respectively, and generate zero-shot predictions by matching their representations [].",
+          "charStart": 120,
+          "charEnd": 343
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot1-entropy-28-00069-p017",
+          "quote": "To make use of knowledge in pre-trained BERT model directly, Chen et al. propose a ZS-BERT model to handle zero-shot relation extraction via attribute representation learning [].",
+          "charStart": 0,
+          "charEnd": 178
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0051",
+      "@type": "researcher",
+      "label": "Levy et al.",
+      "aliases": [
+        "Levy"
+      ],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec1-entropy-28-00069-p005",
+          "quote": "Similarly, Levy et al. reframe ZSRE as a text entailment task, matching texts with relation descriptions [].",
+          "charStart": 327,
+          "charEnd": 435
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot1-entropy-28-00069-p016",
+          "quote": "As a pioneer work, Levy et al. reformulate RE as a reading comprehension task [].",
+          "charStart": 458,
+          "charEnd": 539
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0052",
+      "@type": "researcher",
+      "label": "Obamuyide et al.",
+      "aliases": [
+        "Obamuyide"
+      ],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec1-entropy-28-00069-p005",
+          "quote": "For example, Obamuyide et al. reformulate ZSRE as a question-answering task by designing question templates for relations [], employing meticulously designed question templates tailored to specific relations.",
+          "charStart": 118,
+          "charEnd": 326
+        },
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot1-entropy-28-00069-p016",
+          "quote": "Differently, Obamuyide et al. define RE as a sentence entailment task [].",
+          "charStart": 695,
+          "charEnd": 768
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0053",
+      "@type": "dataset",
+      "label": "corpus collected from Wikipedia",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "related-work-p010",
+          "quote": "Beyond leveraging contextual representations from language models, methods have also been proposed to extract key information provided by entities through additional data and pre-training. conducted additional pre-training using a large entity-annotated corpus collected from Wikipedia to imbue the contextual representations of language models with the semantic representations of entities. proposed a new language model with 10 billion parameters that enhances the structural understanding capabilities of language models by using task-agnostic corpora for structure generation pre-training.",
+          "charStart": 724,
+          "charEnd": 1317
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0054",
+      "@type": "dataset",
+      "label": "corpus obtained from Wikipedia",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "The LUKE model additionally fine-tunes the RoBERTa large model (340M) with a large amount of entity-annotated corpus obtained from Wikipedia.",
+          "charStart": 1566,
+          "charEnd": 1707
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0055",
+      "@type": "dataset",
+      "label": "includes 58",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "dataset-and-evaluation-measure-p025",
+          "quote": "The dataset includes 58,465 sentences for training, 19,584 sentences for development, and 13,418 sentences for evaluation.",
+          "charStart": 350,
+          "charEnd": 472
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0056",
+      "@type": "dataset",
+      "label": "KnowBERT and",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p040",
+          "quote": "Similar to experiments on other datasets, the proposed method shows higher performance than models that use additional datasets, such as KnowBERT and BERT-MTB.",
+          "charStart": 415,
+          "charEnd": 574
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0057",
+      "@type": "dataset",
+      "label": "PCRE obtains better",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot2-entropy-28-00069-p066",
+          "quote": "From the results, we have the following observations: (1) On two datasets, PCRE obtains better performance than all baseline methods under all settings.",
+          "charStart": 0,
+          "charEnd": 152
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0058",
+      "@type": "dataset",
+      "label": "s consist of 8",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "dataset-and-evaluation-measure-p026",
+          "quote": "The training and test sets consist of 8,000 sentences and 2,717 sentences, respectively.",
+          "charStart": 222,
+          "charEnd": 310
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0063",
+      "@type": "method",
+      "label": "BT-LSTM",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p034",
+          "quote": "Dependency-based methods: C-GCN (Contextualized Graph Convolutional Network) (), AGGCN (Attention Guided Graph Convolutional Network) (), BT-LSTM (Bidirectional Tree-structured Long Short-term Memory) (), DPRI (Data Partition and Representation Integration) (), GMAN (Gated Multi-window Attention Network) (), DDT-REM (Relation Extraction Model with Dual Dependency Trees) (), MDR-GCN (Graph Convolutional Network with Multiple Dependency Representations) (), ADPGCN (Attention Dual-Path Graph Convolutional Network) (), DAGCN (Dual Attention Graph Convolutional Network) ()",
+          "charStart": 0,
+          "charEnd": 574
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0064",
+      "@type": "method",
+      "label": "CGCN",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p036",
+          "quote": "In dependency-based methods, CGCN and AGGCN are representative models using hard pruning and soft pruning, respectively.",
+          "charStart": 98,
+          "charEnd": 218
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0065",
+      "@type": "method",
+      "label": "ConSERT",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot3-entropy-28-00069-p022",
+          "quote": "As a more comprehensive study, ConSERT investigates different data augmentation strategies, including adversarial attack, token shuffling, cutoff, and dropout for learning effective sentence representations by contrastive learning [].",
+          "charStart": 684,
+          "charEnd": 918
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0069",
+      "@type": "method",
+      "label": "DeNERT-KG",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p035",
+          "quote": "LM-based methods: TRE (Transformer for Relation Extraction) (), Indicator-aware (), EPGNN (Entity Pair Graph based Neural Network) (), Entity-aware (), ERNIE (Enhanced language RepresentatioN with Informative Entities) (), KnowBERT (Knowledge enhanced Bidirectional Encoder Representation from Transformers) (), BERT-MTB (Bidirectional Encoder Representation from Transformers - Matching The Blanks) (), CP (), SpanBERT (Span Bidirectional Encoder Representation from Transformers) (), DeNERT-KG (Compound of Deep Q-Network, Named Entity Recognition, BERT, and Knowledge Graph) (), LUKE (Language Understanding with Knowledge-based Embeddings) (), Typed-marker (), RECENT (RElation Classification with ENtity Type restriction) (), DeepStruct (), GPT-RE (Chat Generative Pre-trained Transformers (ChatGPT) based Relation Extraction) ().",
+          "charStart": 0,
+          "charEnd": 835
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0070",
+      "@type": "method",
+      "label": "DPRI",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p034",
+          "quote": "Dependency-based methods: C-GCN (Contextualized Graph Convolutional Network) (), AGGCN (Attention Guided Graph Convolutional Network) (), BT-LSTM (Bidirectional Tree-structured Long Short-term Memory) (), DPRI (Data Partition and Representation Integration) (), GMAN (Gated Multi-window Attention Network) (), DDT-REM (Relation Extraction Model with Dual Dependency Trees) (), MDR-GCN (Graph Convolutional Network with Multiple Dependency Representations) (), ADPGCN (Attention Dual-Path Graph Convolutional Network) (), DAGCN (Dual Attention Graph Convolutional Network) ()",
+          "charStart": 0,
+          "charEnd": 574
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0072",
+      "@type": "method",
+      "label": "EPGNN",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p035",
+          "quote": "LM-based methods: TRE (Transformer for Relation Extraction) (), Indicator-aware (), EPGNN (Entity Pair Graph based Neural Network) (), Entity-aware (), ERNIE (Enhanced language RepresentatioN with Informative Entities) (), KnowBERT (Knowledge enhanced Bidirectional Encoder Representation from Transformers) (), BERT-MTB (Bidirectional Encoder Representation from Transformers - Matching The Blanks) (), CP (), SpanBERT (Span Bidirectional Encoder Representation from Transformers) (), DeNERT-KG (Compound of Deep Q-Network, Named Entity Recognition, BERT, and Knowledge Graph) (), LUKE (Language Understanding with Knowledge-based Embeddings) (), Typed-marker (), RECENT (RElation Classification with ENtity Type restriction) (), DeepStruct (), GPT-RE (Chat Generative Pre-trained Transformers (ChatGPT) based Relation Extraction) ().",
+          "charStart": 0,
+          "charEnd": 835
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0074",
+      "@type": "method",
+      "label": "Gated Multi-window Attention Network",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p034",
+          "quote": "Dependency-based methods: C-GCN (Contextualized Graph Convolutional Network) (), AGGCN (Attention Guided Graph Convolutional Network) (), BT-LSTM (Bidirectional Tree-structured Long Short-term Memory) (), DPRI (Data Partition and Representation Integration) (), GMAN (Gated Multi-window Attention Network) (), DDT-REM (Relation Extraction Model with Dual Dependency Trees) (), MDR-GCN (Graph Convolutional Network with Multiple Dependency Representations) (), ADPGCN (Attention Dual-Path Graph Convolutional Network) (), DAGCN (Dual Attention Graph Convolutional Network) ()",
+          "charStart": 0,
+          "charEnd": 574
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0075",
+      "@type": "method",
+      "label": "GCN",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "related-work-p009",
+          "quote": "Soft pruning, which leverages attention mechanisms, enables the model to automatically learn the information necessary for relation extraction. was the first to propose a relation extraction method utilizing soft pruning. proposed a method to build a deep GCN structure by encoding adjacency matrices constructed through soft pruning into residual and densely connected paths.",
+          "charStart": 110,
+          "charEnd": 486
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0077",
+      "@type": "method",
+      "label": "GPT",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot2-entropy-28-00069-p018",
+          "quote": "Prompt learning was fueled by the birth of GPT [] and has become popular across a wide range of natural language processing tasks.",
+          "charStart": 238,
+          "charEnd": 368
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0080",
+      "@type": "method",
+      "label": "IS-BERT",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot3-entropy-28-00069-p022",
+          "quote": "Zhang et al. propose IS-BERT by adding an additional convolutional neural network layer on top of BERT and maximize the agreement between the global sentence representation and the corresponding local contextual representation [].",
+          "charStart": 240,
+          "charEnd": 470
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0081",
+      "@type": "method",
+      "label": "KnowPrompt",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot2-entropy-28-00069-p019",
+          "quote": "KnowPrompt injects entity and relation knowledge into PLMs to enhance semantic alignment [].",
+          "charStart": 232,
+          "charEnd": 324
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0084",
+      "@type": "method",
+      "label": "LICL",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec4dot2dot2-entropy-28-00069-p049",
+          "quote": "Each representation is trained to find out its counterpart view of the same instance from all other 2K−1 in-batch representations:(9)LICL=−logexp(sim(hi,hj)/τ)∑k=12K1[i≠k]exp(sim(hi,hk)/τ), where τ is an adjustable temperature hyper-parameter, 1[·] is an indicator function, and sim(hi,hj) is the cosine similarity function which is defined as hi⊤hj∥hi∥·∥hj∥.",
+          "charStart": 503,
+          "charEnd": 862
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0085",
+      "@type": "method",
+      "label": "LICL+",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec4dot2dot3-entropy-28-00069-p053",
+          "quote": "Finally, to learn both seen relational semantics and compact instance embeddings, we jointly optimize ZSRE model M with the cross-entropy loss and two contrastive losses in a weighted manner:(11)Lnew=λ1·LCE+λ2·LICL+λ3·LDCL, where λ1, λ2, and λ3 are three weights for different constitute losses.",
+          "charStart": 0,
+          "charEnd": 295
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0087",
+      "@type": "method",
+      "label": "MDR-GCN",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p034",
+          "quote": "Dependency-based methods: C-GCN (Contextualized Graph Convolutional Network) (), AGGCN (Attention Guided Graph Convolutional Network) (), BT-LSTM (Bidirectional Tree-structured Long Short-term Memory) (), DPRI (Data Partition and Representation Integration) (), GMAN (Gated Multi-window Attention Network) (), DDT-REM (Relation Extraction Model with Dual Dependency Trees) (), MDR-GCN (Graph Convolutional Network with Multiple Dependency Representations) (), ADPGCN (Attention Dual-Path Graph Convolutional Network) (), DAGCN (Dual Attention Graph Convolutional Network) ()",
+          "charStart": 0,
+          "charEnd": 574
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0090",
+      "@type": "method",
+      "label": "PTR",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot2-entropy-28-00069-p019",
+          "quote": "Han et al. propose PTR (Prompt Tuning with Rules), which decomposes prompts using logical rules [].",
+          "charStart": 132,
+          "charEnd": 231
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0092",
+      "@type": "method",
+      "label": "RelationPrompt",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot1dot3-entropy-28-00069-p063",
+          "quote": "Additionally, we employ prompt-based approaches as our competing methods, which can activate the internal knowledge in pre-trained language models for zero-shot relation extraction, including RelationPrompt [] and MultiPrompt [].",
+          "charStart": 460,
+          "charEnd": 689
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0094",
+      "@type": "method",
+      "label": "RLHF",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot2-entropy-28-00069-p020",
+          "quote": "For instance, ref. [] shows that language models can learn to follow instructions through reinforcement learning from human feedback (RLHF), reducing dependence on expert-designed prompts.",
+          "charStart": 214,
+          "charEnd": 402
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0097",
+      "@type": "method",
+      "label": "SimCLR",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot3-entropy-28-00069-p022",
+          "quote": "Inspired by SimCLR [], Gao et al. propose a framework named SimCSE for sentence representation learning where positive contrastive pairs are constructed with the use of two independently sampled dropout masks [].",
+          "charStart": 471,
+          "charEnd": 683
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0098",
+      "@type": "method",
+      "label": "SimCSE",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot3-entropy-28-00069-p022",
+          "quote": "Inspired by SimCLR [], Gao et al. propose a framework named SimCSE for sentence representation learning where positive contrastive pairs are constructed with the use of two independently sampled dropout masks [].",
+          "charStart": 471,
+          "charEnd": 683
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0100",
+      "@type": "method",
+      "label": "SpanBERT",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p035",
+          "quote": "LM-based methods: TRE (Transformer for Relation Extraction) (), Indicator-aware (), EPGNN (Entity Pair Graph based Neural Network) (), Entity-aware (), ERNIE (Enhanced language RepresentatioN with Informative Entities) (), KnowBERT (Knowledge enhanced Bidirectional Encoder Representation from Transformers) (), BERT-MTB (Bidirectional Encoder Representation from Transformers - Matching The Blanks) (), CP (), SpanBERT (Span Bidirectional Encoder Representation from Transformers) (), DeNERT-KG (Compound of Deep Q-Network, Named Entity Recognition, BERT, and Knowledge Graph) (), LUKE (Language Understanding with Knowledge-based Embeddings) (), Typed-marker (), RECENT (RElation Classification with ENtity Type restriction) (), DeepStruct (), GPT-RE (Chat Generative Pre-trained Transformers (ChatGPT) based Relation Extraction) ().",
+          "charStart": 0,
+          "charEnd": 835
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0101",
+      "@type": "method",
+      "label": "SpanBERT-large",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "experimental-results-p038",
+          "quote": "This is a larger improvement compared to the SpanBERT-large model’s improvement of 14.5 points, indicating that the higher the integrity of the data, the better the efficiency of EDT.",
+          "charStart": 558,
+          "charEnd": 741
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0104",
+      "@type": "metric",
+      "label": "Accuracy",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot1-entropy-28-00069-p016",
+          "quote": "Nevertheless, the mismatch between the surrogate task (e.g., question answering or textual entailment) and the intrinsic goal of relation classification often leads to imprecise semantic alignment, limiting zero-shot prediction accuracy—particularly for fine-grained or semantically similar relations.",
+          "charStart": 1061,
+          "charEnd": 1362
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0105",
+      "@type": "metric",
+      "label": "ARI",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec5dot1dot2-entropy-28-00069-p062",
+          "quote": "Moreover, a similar metric ARI is harnessed to measure the agreement degree between the cluster and golden distribution.",
+          "charStart": 278,
+          "charEnd": 398
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0106",
+      "@type": "metric",
+      "label": "Precision",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "dataset-and-evaluation-measure-p028",
+          "quote": "To evaluate the experimental results, we adopt the standard micro precision (P), recall (R), and F1-score (F1).",
+          "charStart": 0,
+          "charEnd": 111
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0107",
+      "@type": "metric",
+      "label": "Recall",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "dataset-and-evaluation-measure-p028",
+          "quote": "To evaluate the experimental results, we adopt the standard micro precision (P), recall (R), and F1-score (F1).",
+          "charStart": 0,
+          "charEnd": 111
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0108",
+      "@type": "metric",
+      "label": "UAS",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "dataset-and-evaluation-measure-p027",
+          "quote": "The Stanford parser achieves an unlabeled attachment score (UAS) of 91.7% and a labeled attachment score (LAS) of 89.5% on the Penn Treebank dataset ().",
+          "charStart": 0,
+          "charEnd": 152
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0109",
+      "@type": "researcher",
+      "label": "Ding et al.",
+      "aliases": [
+        "Ding"
+      ],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot2-entropy-28-00069-p018",
+          "quote": "Ding et al. introduce the idea of prompt learning into entity typing by constructing an entity-oriented verbalizer and templates [].",
+          "charStart": 518,
+          "charEnd": 650
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0110",
+      "@type": "researcher",
+      "label": "Fang et al.",
+      "aliases": [
+        "Fang"
+      ],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot3-entropy-28-00069-p022",
+          "quote": "Fang et al. augment data with a back-translation strategy and train a momentum encoder via contrastive learning [].",
+          "charStart": 124,
+          "charEnd": 239
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0111",
+      "@type": "researcher",
+      "label": "Gao et al.",
+      "aliases": [
+        "Gao"
+      ],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot3-entropy-28-00069-p022",
+          "quote": "Inspired by SimCLR [], Gao et al. propose a framework named SimCSE for sentence representation learning where positive contrastive pairs are constructed with the use of two independently sampled dropout masks [].",
+          "charStart": 471,
+          "charEnd": 683
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0112",
+      "@type": "researcher",
+      "label": "Han et al.",
+      "aliases": [
+        "Han"
+      ],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot2-entropy-28-00069-p019",
+          "quote": "Han et al. propose PTR (Prompt Tuning with Rules), which decomposes prompts using logical rules [].",
+          "charStart": 132,
+          "charEnd": 231
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0113",
+      "@type": "researcher",
+      "label": "Zhang et al.",
+      "aliases": [
+        "Zhang"
+      ],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot3-entropy-28-00069-p022",
+          "quote": "Zhang et al. propose IS-BERT by adding an additional convolutional neural network layer on top of BERT and maximize the agreement between the global sentence representation and the corresponding local contextual representation [].",
+          "charStart": 240,
+          "charEnd": 470
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0114",
+      "@type": "task",
+      "label": "and instance-description alignment",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot3-entropy-28-00069-p024",
+          "quote": "In contrast, our proposed PCRE framework uniquely integrates three key ideas: (1) it adapts prompt learning to the zero-shot relation extraction setting; (2) it initializes prompt-based relation representations using natural-language descriptions, thereby grounding them in semantic knowledge; and (3) it introduces a dual contrastive mechanism—combining instance-level self-augmentation (via multiple prompts) and instance-description alignment—to learn compact, separable, and semantically coherent embeddings.",
+          "charStart": 0,
+          "charEnd": 512
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0115",
+      "@type": "task",
+      "label": "coreference resolution",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.7717/peerj-cs.2311",
+          "paragraphId": "analysis-p046",
+          "quote": "However, for relation extraction, the model should be able to locally reason that the subject entity ‘his’ refers to ‘Knox’s father’ or ‘Curt Knox,’ and the object entity ‘she’ refers to ‘his daughter.’ Consequently, further study on complex information (e.g., coreference resolution) and reasoning beyond lexical information and syntactic information is needed for complete relation extraction.",
+          "charStart": 1308,
+          "charEnd": 1703
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0116",
+      "@type": "task",
+      "label": "limiting zero-shot prediction",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec2dot1-entropy-28-00069-p016",
+          "quote": "Nevertheless, the mismatch between the surrogate task (e.g., question answering or textual entailment) and the intrinsic goal of relation classification often leads to imprecise semantic alignment, limiting zero-shot prediction accuracy—particularly for fine-grained or semantically similar relations.",
+          "charStart": 1061,
+          "charEnd": 1362
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0117",
+      "@type": "task",
+      "label": "zero-shot relation extraction",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec3-entropy-28-00069-p025",
+          "quote": "In this section, we give a formal definition for the task of zero-shot relation extraction (ZSRE), and then introduce the workflow of our proposed framework PCRE.",
+          "charStart": 0,
+          "charEnd": 162
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/node/E-0118",
+      "@type": "method",
+      "label": "prompt-contrastive learning",
+      "aliases": [],
+      "mentions": [
+        {
+          "sourceId": "10.3390/e28010069",
+          "paragraphId": "sec3dot2-entropy-28-00069-p028",
+          "quote": "To handle relation extraction in the zero-shot setting, we propose a novel framework, namely PCRE, based on prompt-contrastive learning.",
+          "charStart": 0,
+          "charEnd": 136
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/litkg/edge/R-0019",
+      "@type": "Relation",
+      "relationType": "outperforms",
+      "subject": {
+        "@id": "https://w3id.org/litkg/node/E-0006"
+      },
+      "object": {
+        "@id": "https://w3id.org/litkg/node/E-0009"
+      },
+      "condition": "not stated in this sentence (the comparison section reports TACRED)",
+      "asserted": true,
+      "evidence": {
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "experimental-results-p036",
+        "quote": "The proposed method with EDT significantly outperforms AGGCN and exceeds the performance of all dependency-based methods.",
+        "start": 535,
+        "end": 656,
+        "status": "verified",
+        "section": "Experiments > Experimental results",
+        "paragraph_id_origin": "synthesized_section_ordinal",
+        "surface": "",
+        "strength": "direct",
+        "voice": "own",
+        "voice_reason": "author-self statement",
+        "cue": "outperforms"
+      }
+    },
+    {
+      "@id": "https://w3id.org/litkg/edge/R-0020",
+      "@type": "Relation",
+      "relationType": "outperforms",
+      "subject": {
+        "@id": "https://w3id.org/litkg/node/E-0038"
+      },
+      "object": {
+        "@id": "https://w3id.org/litkg/node/E-0021"
+      },
+      "condition": "0.5 point margin; dataset not stated in this sentence",
+      "asserted": true,
+      "evidence": {
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "experimental-results-p036",
+        "quote": "Even the EDT RoBERTa-base model outperforms LUKE by 0.5 points despite being smaller in scale.",
+        "start": 1471,
+        "end": 1565,
+        "status": "verified",
+        "section": "Experiments > Experimental results",
+        "paragraph_id_origin": "synthesized_section_ordinal",
+        "surface": "",
+        "strength": "direct",
+        "voice": "own",
+        "voice_reason": "author-self statement",
+        "cue": "outperforms"
+      }
+    },
+    {
+      "@id": "https://w3id.org/litkg/edge/R-0021",
+      "@type": "Relation",
+      "relationType": "uses",
+      "subject": {
+        "@id": "https://w3id.org/litkg/node/E-0006"
+      },
+      "object": {
+        "@id": "https://w3id.org/litkg/node/E-0013"
+      },
+      "condition": "combination of RoBERTa and EDT",
+      "asserted": true,
+      "evidence": {
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "experimental-results-p031",
+        "quote": "Since the performance improvement is most pronounced with RoBERTa, comparisons with other models are conducted using the combination of RoBERTa and EDT.",
+        "start": 822,
+        "end": 974,
+        "status": "verified",
+        "section": "Experiments > Experimental results",
+        "paragraph_id_origin": "synthesized_section_ordinal",
+        "surface": "",
+        "strength": "direct",
+        "voice": "own",
+        "voice_reason": "author-self statement",
+        "cue": "uses"
+      }
+    },
+    {
+      "@id": "https://w3id.org/litkg/edge/R-0022",
+      "@type": "Relation",
+      "relationType": "evaluates_on",
+      "subject": {
+        "@id": "https://w3id.org/litkg/node/E-0006"
+      },
+      "object": {
+        "@id": "https://w3id.org/litkg/node/E-0002"
+      },
+      "condition": "TACRED test set; table caption",
+      "asserted": true,
+      "evidence": {
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "table-3",
+        "quote": "Performance comparison between EDT and previous models on TACRED.",
+        "start": 0,
+        "end": 65,
+        "status": "verified",
+        "section": "Experiments > Experimental results",
+        "paragraph_id_origin": "jats_p_id",
+        "surface": "",
+        "strength": "direct",
+        "voice": "own",
+        "voice_reason": "author-self statement",
+        "cue": "evaluates_on"
+      }
+    },
+    {
+      "@id": "https://w3id.org/litkg/edge/R-0023",
+      "@type": "Relation",
+      "relationType": "evaluates_on",
+      "subject": {
+        "@id": "https://w3id.org/litkg/node/E-0006"
+      },
+      "object": {
+        "@id": "https://w3id.org/litkg/node/E-0014"
+      },
+      "condition": "Re-TACRED; table caption",
+      "asserted": true,
+      "evidence": {
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "table-4",
+        "quote": "Performance comparison between EDT and previous models on Re-TACRED.",
+        "start": 0,
+        "end": 68,
+        "status": "verified",
+        "section": "Experiments > Experimental results",
+        "paragraph_id_origin": "jats_p_id",
+        "surface": "",
+        "strength": "direct",
+        "voice": "own",
+        "voice_reason": "author-self statement",
+        "cue": "evaluates_on"
+      }
+    },
+    {
+      "@id": "https://w3id.org/litkg/edge/R-0024",
+      "@type": "Relation",
+      "relationType": "evaluates_on",
+      "subject": {
+        "@id": "https://w3id.org/litkg/node/E-0006"
+      },
+      "object": {
+        "@id": "https://w3id.org/litkg/node/E-0005"
+      },
+      "condition": "SemEval 2010 Task 8; table caption",
+      "asserted": true,
+      "evidence": {
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "table-5",
+        "quote": "Performance comparison between EDT and previous models on SemEval 2010 Task 8.",
+        "start": 0,
+        "end": 78,
+        "status": "verified",
+        "section": "Experiments > Experimental results",
+        "paragraph_id_origin": "jats_p_id",
+        "surface": "",
+        "strength": "direct",
+        "voice": "own",
+        "voice_reason": "author-self statement",
+        "cue": "evaluates_on"
+      }
+    },
+    {
+      "@id": "https://w3id.org/litkg/edge/R-0025",
+      "@type": "Relation",
+      "relationType": "applies_to",
+      "subject": {
+        "@id": "https://w3id.org/litkg/node/E-0001"
+      },
+      "object": {
+        "@id": "https://w3id.org/litkg/node/E-0117"
+      },
+      "condition": "zero-shot setting",
+      "asserted": true,
+      "evidence": {
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec3-entropy-28-00069-p025",
+        "quote": "In this section, we give a formal definition for the task of zero-shot relation extraction (ZSRE), and then introduce the workflow of our proposed framework PCRE.",
+        "start": 0,
+        "end": 162,
+        "status": "verified",
+        "section": "3. Preliminary",
+        "paragraph_id_origin": "synthesized_section_ordinal",
+        "surface": "",
+        "strength": "direct",
+        "voice": "own",
+        "voice_reason": "author-self statement",
+        "cue": "applies_to"
+      }
+    },
+    {
+      "@id": "https://w3id.org/litkg/edge/R-0026",
+      "@type": "Relation",
+      "relationType": "compares_with",
+      "subject": {
+        "@id": "https://w3id.org/litkg/node/E-0001"
+      },
+      "object": {
+        "@id": "https://w3id.org/litkg/node/E-0027"
+      },
+      "condition": "few-shot settings; 40 unseen relations on FewRel, 20 on TACRED",
+      "asserted": true,
+      "evidence": {
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec5dot4-entropy-28-00069-p071",
+        "quote": "To be clear, Figure 4 only compares the F1 scores of PCRE with the two strongest competing methods among baselines, MTB and MultiPrompt, where we set the number of unseen relations to 40 and 20 for the FewRel and TACRED datasets, respectively.",
+        "start": 146,
+        "end": 389,
+        "status": "verified",
+        "section": "5. Experiments > 5.4. Few-Shot Analysis",
+        "paragraph_id_origin": "synthesized_section_ordinal",
+        "surface": "",
+        "strength": "direct",
+        "voice": "own",
+        "voice_reason": "author-self statement",
+        "cue": "compares_with"
+      }
+    },
+    {
+      "@id": "https://w3id.org/litkg/edge/R-0027",
+      "@type": "Relation",
+      "relationType": "compares_with",
+      "subject": {
+        "@id": "https://w3id.org/litkg/node/E-0001"
+      },
+      "object": {
+        "@id": "https://w3id.org/litkg/node/E-0011"
+      },
+      "condition": "few-shot settings; 40 unseen relations on FewRel, 20 on TACRED",
+      "asserted": true,
+      "evidence": {
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec5dot4-entropy-28-00069-p071",
+        "quote": "To be clear, Figure 4 only compares the F1 scores of PCRE with the two strongest competing methods among baselines, MTB and MultiPrompt, where we set the number of unseen relations to 40 and 20 for the FewRel and TACRED datasets, respectively.",
+        "start": 146,
+        "end": 389,
+        "status": "verified",
+        "section": "5. Experiments > 5.4. Few-Shot Analysis",
+        "paragraph_id_origin": "synthesized_section_ordinal",
+        "surface": "",
+        "strength": "direct",
+        "voice": "own",
+        "voice_reason": "author-self statement",
+        "cue": "compares_with"
+      }
+    },
+    {
+      "@id": "https://w3id.org/litkg/edge/R-0028",
+      "@type": "Relation",
+      "relationType": "evaluates_on",
+      "subject": {
+        "@id": "https://w3id.org/litkg/node/E-0001"
+      },
+      "object": {
+        "@id": "https://w3id.org/litkg/node/E-0010"
+      },
+      "condition": "FewRel dataset; figure caption",
+      "asserted": true,
+      "evidence": {
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "floats-p083",
+        "quote": "t-SNE visualization of 10 unseen relation representations derived by MultiPrompt and PCRE on FewRel dataset.",
+        "start": 0,
+        "end": 108,
+        "status": "verified",
+        "section": "Floats",
+        "paragraph_id_origin": "synthesized_section_ordinal",
+        "surface": "",
+        "strength": "direct",
+        "voice": "own",
+        "voice_reason": "author-self statement",
+        "cue": "evaluates_on"
+      }
+    },
+    {
+      "@id": "https://w3id.org/litkg/edge/R-0029",
+      "@type": "Relation",
+      "relationType": "uses",
+      "subject": {
+        "@id": "https://w3id.org/litkg/node/E-0001"
+      },
+      "object": {
+        "@id": "https://w3id.org/litkg/node/E-0007"
+      },
+      "condition": "base version of BERT; learning rate 1e-5",
+      "asserted": true,
+      "evidence": {
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec5dot1dot2-entropy-28-00069-p061",
+        "quote": "In the implementation of our proposal, we adopt the base version of BERT [] as the backbone encoder and set the learning rate for it to 1 × 10−5 with an Adam optimizer [].",
+        "start": 0,
+        "end": 171,
+        "status": "verified",
+        "section": "5. Experiments > 5.1. Experimental Setup > 5.1.2. Experimental Settings",
+        "paragraph_id_origin": "synthesized_section_ordinal",
+        "surface": "",
+        "strength": "direct",
+        "voice": "own",
+        "voice_reason": "author-self statement",
+        "cue": "uses"
+      }
+    },
+    {
+      "@id": "https://w3id.org/litkg/edge/R-0030",
+      "@type": "Relation",
+      "relationType": "evaluates_on",
+      "subject": {
+        "@id": "https://w3id.org/litkg/node/E-0001"
+      },
+      "object": {
+        "@id": "https://w3id.org/litkg/node/E-0002"
+      },
+      "condition": "20 unseen relations; few-shot settings",
+      "asserted": true,
+      "evidence": {
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec5dot4-entropy-28-00069-p071",
+        "quote": "To be clear, Figure 4 only compares the F1 scores of PCRE with the two strongest competing methods among baselines, MTB and MultiPrompt, where we set the number of unseen relations to 40 and 20 for the FewRel and TACRED datasets, respectively.",
+        "start": 146,
+        "end": 389,
+        "status": "verified",
+        "section": "5. Experiments > 5.4. Few-Shot Analysis",
+        "paragraph_id_origin": "synthesized_section_ordinal",
+        "surface": "",
+        "strength": "direct",
+        "voice": "own",
+        "voice_reason": "author-self statement",
+        "cue": "evaluates_on"
+      }
+    },
+    {
+      "@id": "https://w3id.org/litkg/edge/R-0031",
+      "@type": "Relation",
+      "relationType": "outperforms",
+      "subject": {
+        "@id": "https://w3id.org/litkg/node/E-0001"
+      },
+      "object": {
+        "@id": "https://w3id.org/litkg/node/E-0011"
+      },
+      "condition": "two datasets (FewRel, TACRED); not reconciled in this sentence",
+      "asserted": true,
+      "evidence": {
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec5dot1dot3-entropy-28-00069-p064",
+        "quote": "In summary, our proposed PCRE significantly outperforms competing methods on these two datasets.",
+        "start": 215,
+        "end": 311,
+        "status": "verified",
+        "section": "5. Experiments > 5.1. Experimental Setup > 5.1.3. Competing Methods",
+        "paragraph_id_origin": "synthesized_section_ordinal",
+        "surface": "",
+        "strength": "direct",
+        "voice": "own",
+        "voice_reason": "author-self statement",
+        "cue": "outperforms"
+      }
+    },
+    {
+      "@id": "https://w3id.org/litkg/edge/R-0032",
+      "@type": "Relation",
+      "relationType": "uses",
+      "subject": {
+        "@id": "https://w3id.org/litkg/node/E-0001"
+      },
+      "object": {
+        "@id": "https://w3id.org/litkg/node/E-0118"
+      },
+      "condition": "zero-shot setting",
+      "asserted": true,
+      "evidence": {
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec3dot2-entropy-28-00069-p028",
+        "quote": "To handle relation extraction in the zero-shot setting, we propose a novel framework, namely PCRE, based on prompt-contrastive learning.",
+        "start": 0,
+        "end": 136,
+        "status": "verified",
+        "section": "3. Preliminary > 3.2. Overview",
+        "paragraph_id_origin": "synthesized_section_ordinal",
+        "surface": "",
+        "strength": "direct",
+        "voice": "own",
+        "voice_reason": "author-self statement",
+        "cue": "uses"
+      }
+    },
+    {
+      "@id": "https://w3id.org/litkg/source/10.7717_peerj-cs.2311",
+      "@type": "Source",
+      "title": "Effective sentence-level relation extraction model using entity-centric dependency tree",
+      "authors": [
+        "Seongsik Park",
+        "Harksoo Kim"
+      ],
+      "license": "CC-BY",
+      "sha256": "d40cf1374ea3c568f4436fc292087b7d11b23882631d8489c585106ca47ced79"
+    },
+    {
+      "@id": "https://w3id.org/litkg/source/10.3390_e28010069",
+      "@type": "Source",
+      "title": "Prompt-Contrastive Learning for Zero-Shot Relation Extraction",
+      "authors": [
+        "Xueyi Zhong",
+        "Liye Zhao",
+        "Licheng Peng",
+        "Guodong Yang",
+        "Kun Hu",
+        "Wansen Wu"
+      ],
+      "license": "CC-BY",
+      "sha256": "be80645aedb50c4c2934e2dc275abea6a8484c753b28ff6877ee0726773a69a0"
+    }
+  ]
+}

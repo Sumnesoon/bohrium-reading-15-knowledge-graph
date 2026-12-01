@@ -1,0 +1,70 @@
+{
+  "schema_version": "kg-1.0",
+  "note": "Closed vocabulary of node types. A node type outside this list is rejected by `validate`; add a type here (with a definition and cues) before using it.",
+  "types": [
+    {
+      "id": "method",
+      "label_zh": "方法/模型",
+      "label_en": "method",
+      "definition": "A named model, algorithm, architecture or technique the paper uses, proposes or compares against (e.g. RoBERTa, dependency-tree encoder, prompt-contrastive learning).",
+      "cues": ["we propose", "we present", "we introduce", "our model", "our approach", "architecture", "model", "framework", "encoder", "network"],
+      "examples_generic": ["BERT", "LSTM", "graph neural network"]
+    },
+    {
+      "id": "dataset",
+      "label_zh": "数据集/材料",
+      "label_en": "dataset",
+      "definition": "A named corpus, benchmark or evaluation resource with a name in the text (TACRED, SemEval-2010 Task 8, FewRel). Generic phrases such as 'the dataset' are not nodes.",
+      "cues": ["dataset", "corpus", "benchmark", "training set", "test set", "dev set", "annotated"],
+      "examples_generic": ["TACRED", "FewRel"]
+    },
+    {
+      "id": "task",
+      "label_zh": "任务",
+      "label_en": "task",
+      "definition": "The scientific task or problem setting the paper addresses (relation extraction, zero-shot relation extraction, entity linking).",
+      "cues": ["task", "problem", "we study", "setting", "challenge"],
+      "examples_generic": ["relation extraction", "named entity recognition"]
+    },
+    {
+      "id": "metric",
+      "label_zh": "指标",
+      "label_en": "metric",
+      "definition": "A named evaluation measure (precision, recall, F1, AUC, accuracy, BLEU). One node per measure name, not per value.",
+      "cues": ["F1", "precision", "recall", "accuracy", "AUC", "score"],
+      "examples_generic": ["F1", "accuracy"]
+    },
+    {
+      "id": "result",
+      "label_zh": "结果/结论",
+      "label_en": "result",
+      "definition": "A concrete reported finding with a number or an explicit comparative conclusion, ALWAYS scoped to one source paper. Result nodes are never merged across papers.",
+      "cues": ["achieves", "reaches", "obtains", "%", "improves by", "results show"],
+      "examples_generic": ["F1 of 74.2 on TACRED"]
+    },
+    {
+      "id": "researcher",
+      "label_zh": "研究者/团队",
+      "label_en": "researcher",
+      "definition": "An author of one of the supplied papers, or a named person/group credited in the text (e.g. 'Zhang et al.').",
+      "cues": ["et al", "proposed by", "authors", "we", "our group"],
+      "examples_generic": ["Zhang et al."]
+    },
+    {
+      "id": "condition",
+      "label_zh": "适用条件",
+      "label_en": "condition",
+      "definition": "A qualifying setting that changes what a result means: data split, model size, shot setting, language, domain. Kept as its own node when the text names it, otherwise carried on the edge.",
+      "cues": ["under", "setting", "zero-shot", "few-shot", "split", "with BERT-base", "in the domain"],
+      "examples_generic": ["zero-shot setting"]
+    },
+    {
+      "id": "venue",
+      "label_zh": "发表载体",
+      "label_en": "venue",
+      "definition": "Journal or conference where a cited work appeared, when the text names it. Optional; use only when the name is in the evidence.",
+      "cues": ["journal", "conference", "proceedings"],
+      "examples_generic": ["Bioinformatics"]
+    }
+  ]
+}

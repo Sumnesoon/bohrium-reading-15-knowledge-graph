@@ -1,0 +1,26 @@
+{
+  "doi": "10.0000/example.graph",
+  "title": "A tiny example paper",
+  "authors": [
+    "Author Example"
+  ],
+  "year": "2025",
+  "license": "CC BY 4.0 (example fixture)",
+  "paragraphs": [
+    {
+      "paragraph_id": "abstract-p001",
+      "section": "Abstract",
+      "text": "We study a toy task and propose TinyNet, a small encoder, and evaluate it on the ToyBench dataset."
+    },
+    {
+      "paragraph_id": "ex-p2",
+      "section": "Method",
+      "text": "TinyNet uses a BERT encoder and is trained on ToyBench."
+    },
+    {
+      "paragraph_id": "results-p003",
+      "section": "Results",
+      "text": "TinyNet achieves an F1 score of 61.5 on ToyBench and outperforms BaseNet by 3.0 points."
+    }
+  ]
+}

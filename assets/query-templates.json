@@ -1,0 +1,77 @@
+{
+  "schema_version": "kg-1.0",
+  "note": "Each template is executed by `kg_tool.py query --queries`. Placeholders in angle brackets must be replaced by a node label that exists in the graph; the `question` field is kept verbatim in the output so an answer can be traced to the question asked.",
+  "templates": [
+    {
+      "id": "T1_shared_concepts",
+      "question": "Which concepts appear in both papers, and where is each mentioned?",
+      "op": "cross_paper",
+      "params": {}
+    },
+    {
+      "id": "T2_methods_using_x",
+      "question": "Which methods use <X>?",
+      "op": "filter",
+      "params": {
+        "node_type": "method",
+        "relation": "uses",
+        "target": "<X>"
+      }
+    },
+    {
+      "id": "T3_dataset_users",
+      "question": "Which methods are connected to <dataset>?",
+      "op": "neighbors",
+      "params": {
+        "node": "<dataset>",
+        "direction": "in"
+      }
+    },
+    {
+      "id": "T4_two_hop",
+      "question": "How is <A> connected to <B>?",
+      "op": "path",
+      "params": {
+        "from": "<A>",
+        "to": "<B>",
+        "max_depth": 3
+      }
+    },
+    {
+      "id": "T5_metric_conflict",
+      "question": "Do the papers report the same metric with different values?",
+      "op": "conflicts",
+      "params": {}
+    },
+    {
+      "id": "T6_evidence_audit",
+      "question": "Which relations rest on indirect or inferred evidence?",
+      "op": "evidence_audit",
+      "params": {}
+    },
+    {
+      "id": "T7_rel_x_to_y",
+      "question": "Which <type> nodes are linked to <B> by <relation>?",
+      "op": "filter",
+      "params": {
+        "node_type": "<type>",
+        "relation": "<relation>",
+        "target": "<B>"
+      }
+    },
+    {
+      "id": "T8_lookup",
+      "question": "What do we know about <A>?",
+      "op": "by_label",
+      "params": {
+        "label": "<A>"
+      }
+    },
+    {
+      "id": "T9_coverage",
+      "question": "What does the graph cover?",
+      "op": "coverage",
+      "params": {}
+    }
+  ]
+}

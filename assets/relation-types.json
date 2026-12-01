@@ -1,0 +1,338 @@
+{
+  "schema_version": "kg-1.0",
+  "note": "Closed vocabulary of relation types. `subject_types` / `object_types` constrain endpoints; `cues` are regex fragments searched in the evidence quote. A relation whose quote contains none of its cues is flagged `type_not_cued` unless the record carries a written `cue_justification`. Comparative and metric relations require the `condition` field; `condition_reported=false` is allowed and is itself an honesty signal.",
+  "direction_rule": "Every edge is directed subject -> object. `direction` must equal 'subject_to_object' and `direction_note` explains why the arrow points that way when the surface wording is reversible (e.g. 'A is compared with B').",
+  "strength_levels": {
+    "direct": "The paper states this about its own work or its own result, with an explicit cue in the quote.",
+    "indirect": "The paper states it while relaying another group's work, or the quote supports the relation only through an explicit attribution.",
+    "inferred": "Two entities co-occur and the relation is a reading, not a statement. Must set asserted=false; never used as a factual answer."
+  },
+  "relations": [
+    {
+      "id": "uses",
+      "label_zh": "使用",
+      "label_en": "uses",
+      "subject_types": [
+        "method",
+        "researcher",
+        "task"
+      ],
+      "object_types": [
+        "method",
+        "dataset",
+        "metric",
+        "condition"
+      ],
+      "requires_condition": false,
+      "cues": [
+        "\\busing\\b",
+        "\\buse[sd]?\\b",
+        "\\bbased on\\b",
+        "\\bemploy(s|ed|ing)?\\b",
+        "\\badopt(s|ed)?\\b",
+        "\\bleverag(e|es|ed|ing)\\b",
+        "\\brelie[s]?s? on\\b",
+        "built on",
+        "\\bwith\\b.{0,20}\\bencoder\\b"
+      ]
+    },
+    {
+      "id": "evaluates_on",
+      "label_zh": "在…上评测",
+      "label_en": "evaluates_on",
+      "subject_types": [
+        "method",
+        "researcher"
+      ],
+      "object_types": [
+        "dataset",
+        "task"
+      ],
+      "requires_condition": false,
+      "cues": [
+        "\\bevaluat(e|es|ed|ion)\\b.{0,40}\\bon\\b",
+        "\\bexperiments? on\\b",
+        "\\btest(ed)? on\\b",
+        "\\bbenchmark(s|ed)?\\b",
+        "\\bon (the )?[A-Za-z0-9\\- ]{2,30}(dataset|corpus|set)\\b",
+        "\\bperformance comparison\\b.{0,80}\\bon\\b",
+        "\\bon [A-Z][A-Za-z0-9\\-]{1,24}\\b"
+      ]
+    },
+    {
+      "id": "outperforms",
+      "label_zh": "优于",
+      "label_en": "outperforms",
+      "subject_types": [
+        "method",
+        "result"
+      ],
+      "object_types": [
+        "method",
+        "result"
+      ],
+      "requires_condition": true,
+      "cues": [
+        "outperform(s|ed|ing)?",
+        "\\bbetter than\\b",
+        "\\bexceed(s|ed)?\\b",
+        "\\bsurpass(es|ed)?\\b",
+        "\\bhigher than\\b",
+        "\\bimprov(e|es|ed|ement)\\b.{0,30}\\bover\\b",
+        "\\bgain(s|ed)?\\b.{0,30}\\bover\\b"
+      ]
+    },
+    {
+      "id": "compares_with",
+      "label_zh": "与之比较",
+      "label_en": "compares_with",
+      "subject_types": [
+        "method",
+        "result",
+        "researcher"
+      ],
+      "object_types": [
+        "method",
+        "result"
+      ],
+      "requires_condition": true,
+      "cues": [
+        "compar(e|es|ed|ison)\\b",
+        "\\bbaseline[s]?\\b",
+        "\\bversus\\b",
+        "\\bvs\\.?\\b",
+        "\\bagainst\\b",
+        "\\brelative to\\b"
+      ]
+    },
+    {
+      "id": "improves_over",
+      "label_zh": "相对提升",
+      "label_en": "improves_over",
+      "subject_types": [
+        "method",
+        "result"
+      ],
+      "object_types": [
+        "method",
+        "result"
+      ],
+      "requires_condition": true,
+      "cues": [
+        "\\bimprov(e|es|ed|ement)\\b",
+        "\\bgain(s|ed)?\\b",
+        "\\bincrease[sd]?\\b",
+        "\\bboost(s|ed)?\\b",
+        "\\+\\s?[0-9.]+\\s?(%|points?)"
+      ]
+    },
+    {
+      "id": "supports",
+      "label_zh": "支持",
+      "label_en": "supports",
+      "subject_types": [
+        "result",
+        "method",
+        "dataset"
+      ],
+      "object_types": [
+        "result",
+        "method",
+        "task"
+      ],
+      "requires_condition": false,
+      "cues": [
+        "\\bsupport(s|ed)?\\b",
+        "\\bconsistent with\\b",
+        "\\bconfirm(s|ed)?\\b",
+        "\\bcorroborat(e|es|ed)\\b",
+        "\\bin line with\\b",
+        "\\bagree(s|d)? with\\b"
+      ]
+    },
+    {
+      "id": "contradicts",
+      "label_zh": "矛盾/不一致",
+      "label_en": "contradicts",
+      "subject_types": [
+        "result",
+        "method",
+        "dataset"
+      ],
+      "object_types": [
+        "result",
+        "method",
+        "task"
+      ],
+      "requires_condition": false,
+      "cues": [
+        "\\bcontradict(s|ed)?\\b",
+        "\\binconsisten(t|cy)\\b",
+        "\\bunlike\\b",
+        "\\bin contrast\\b",
+        "\\bhowever\\b",
+        "\\bwhereas\\b",
+        "\\bdiffer(s|ed)?\\b",
+        "\\bconflict(s|ing)?\\b"
+      ]
+    },
+    {
+      "id": "proposed_by",
+      "label_zh": "由…提出",
+      "label_en": "proposed_by",
+      "subject_types": [
+        "method"
+      ],
+      "object_types": [
+        "researcher"
+      ],
+      "requires_condition": false,
+      "cues": [
+        "proposed by",
+        "introduced by",
+        "\\bet al\\.?\\b",
+        "we propose",
+        "we present",
+        "we introduce",
+        "\\bdeveloped by\\b"
+      ]
+    },
+    {
+      "id": "achieves",
+      "label_zh": "取得结果",
+      "label_en": "achieves",
+      "subject_types": [
+        "method"
+      ],
+      "object_types": [
+        "result"
+      ],
+      "requires_condition": true,
+      "cues": [
+        "achiev(e|es|ed)",
+        "\\breach(es|ed)?\\b",
+        "\\bobtain(s|ed)?\\b",
+        "\\bgets?\\b",
+        "\\breport(s|ed)?\\b",
+        "\\bshows?\\b.{0,20}\\bF1\\b",
+        "\\bof [0-9]+\\.[0-9]+\\b"
+      ]
+    },
+    {
+      "id": "measured_by",
+      "label_zh": "以此指标度量",
+      "label_en": "measured_by",
+      "subject_types": [
+        "result",
+        "method"
+      ],
+      "object_types": [
+        "metric"
+      ],
+      "requires_condition": false,
+      "cues": [
+        "F1",
+        "precision",
+        "recall",
+        "accuracy",
+        "AUC",
+        "score",
+        "measured",
+        "metric"
+      ]
+    },
+    {
+      "id": "has_condition",
+      "label_zh": "适用条件",
+      "label_en": "has_condition",
+      "subject_types": [
+        "result",
+        "method",
+        "dataset"
+      ],
+      "object_types": [
+        "condition"
+      ],
+      "requires_condition": true,
+      "cues": [
+        "\\bunder\\b",
+        "\\bsetting\\b",
+        "\\bsplit\\b",
+        "zero-shot",
+        "few-shot",
+        "\\bwhen\\b",
+        "\\bin the .{0,20}(setting|condition)\\b"
+      ]
+    },
+    {
+      "id": "applies_to",
+      "label_zh": "用于任务/领域",
+      "label_en": "applies_to",
+      "subject_types": [
+        "method",
+        "dataset"
+      ],
+      "object_types": [
+        "task",
+        "dataset"
+      ],
+      "requires_condition": false,
+      "cues": [
+        "\\bfor the task\\b",
+        "applied to",
+        "designed for",
+        "\\baim(s|ed)? at\\b",
+        "\\btarget(s|ing)?\\b",
+        "\\bto address\\b",
+        "\\bin the .{0,20}domain\\b"
+      ]
+    },
+    {
+      "id": "extends",
+      "label_zh": "扩展/基于",
+      "label_en": "extends",
+      "subject_types": [
+        "method"
+      ],
+      "object_types": [
+        "method"
+      ],
+      "requires_condition": false,
+      "cues": [
+        "\\bextend(s|ed|ing)?\\b",
+        "\\bbuild(s|ing)? (up)?on\\b",
+        "\\bfollow(s|ing)?\\b",
+        "\\bvariant of\\b",
+        "\\bderived from\\b"
+      ]
+    },
+    {
+      "id": "part_of",
+      "label_zh": "组成部分",
+      "label_en": "part_of",
+      "subject_types": [
+        "method",
+        "dataset",
+        "task",
+        "metric"
+      ],
+      "object_types": [
+        "method",
+        "dataset",
+        "task"
+      ],
+      "requires_condition": false,
+      "cues": [
+        "\\bpart of\\b",
+        "\\bcomponent\\b",
+        "\\bmodule\\b",
+        "\\bbranch\\b",
+        "\\bsubset\\b",
+        "\\bcomprised of\\b"
+      ]
+    }
+  ],
+  "alignment_only": {
+    "same_as": "Used ONLY in alignment decisions, never as a graph edge. Merging two nodes is recorded in alignment.json with the evidence for both sides."
+  }
+}

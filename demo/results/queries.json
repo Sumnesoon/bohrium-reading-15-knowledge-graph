@@ -1,0 +1,1843 @@
+[
+  {
+    "id": "Q1",
+    "question": "Which concept nodes appear in both papers, and where is each mentioned?",
+    "op": "cross_paper",
+    "params": {},
+    "status": "answered",
+    "answer": {
+      "shared_concepts": [
+        {
+          "id": "E-0002",
+          "label": "TACRED",
+          "type": "dataset",
+          "sources": [
+            "10.3390/e28010069",
+            "10.7717/peerj-cs.2311"
+          ],
+          "mention_count": 12
+        },
+        {
+          "id": "E-0007",
+          "label": "BERT",
+          "type": "method",
+          "sources": [
+            "10.3390/e28010069",
+            "10.7717/peerj-cs.2311"
+          ],
+          "mention_count": 12
+        },
+        {
+          "id": "E-0004",
+          "label": "F1",
+          "type": "metric",
+          "sources": [
+            "10.3390/e28010069",
+            "10.7717/peerj-cs.2311"
+          ],
+          "mention_count": 12
+        },
+        {
+          "id": "E-0049",
+          "label": "MAP",
+          "type": "metric",
+          "sources": [
+            "10.3390/e28010069",
+            "10.7717/peerj-cs.2311"
+          ],
+          "mention_count": 2
+        }
+      ],
+      "single_paper_nodes": 86,
+      "note": "a shared node means a shared concept, never a shared sample, model instance, dataset version or experimental condition"
+    },
+    "reason": null,
+    "subgraph": {
+      "nodes": [
+        {
+          "id": "E-0002",
+          "type": "dataset",
+          "label": "TACRED",
+          "aliases": [],
+          "sources": [
+            "10.3390/e28010069",
+            "10.7717/peerj-cs.2311"
+          ],
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "abstract-p001",
+            "quote": "In experiments with representative sentence-level relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8, the proposed method achieves F1-scores of 74.9%, 91.2%, and 90.5%, respectively, which are state-of-the-art performances.",
+            "start": 1452,
+            "end": 1704,
+            "status": "verified",
+            "section": "Abstract",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "TACRED"
+          }
+        },
+        {
+          "id": "E-0007",
+          "type": "method",
+          "label": "BERT",
+          "aliases": [],
+          "sources": [
+            "10.3390/e28010069",
+            "10.7717/peerj-cs.2311"
+          ],
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "implementation-details-p029",
+            "quote": "We conduct experiments with three popular pre-trained language models: BERT (), ELECTRA (), and RoBERTa ().",
+            "start": 0,
+            "end": 107,
+            "status": "verified",
+            "section": "Experiments > Implementation details",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "BERT"
+          }
+        },
+        {
+          "id": "E-0004",
+          "type": "metric",
+          "label": "F1",
+          "aliases": [
+            "F1 score",
+            "F1-score"
+          ],
+          "sources": [
+            "10.3390/e28010069",
+            "10.7717/peerj-cs.2311"
+          ],
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "abstract-p001",
+            "quote": "In experiments with representative sentence-level relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8, the proposed method achieves F1-scores of 74.9%, 91.2%, and 90.5%, respectively, which are state-of-the-art performances.",
+            "start": 1452,
+            "end": 1704,
+            "status": "verified",
+            "section": "Abstract",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "F1"
+          }
+        },
+        {
+          "id": "E-0049",
+          "type": "metric",
+          "label": "MAP",
+          "aliases": [],
+          "sources": [
+            "10.3390/e28010069",
+            "10.7717/peerj-cs.2311"
+          ],
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "fig-4",
+            "quote": "Heat map visualizing attention weights.The red and blue fonts denote the subject and object entities, respectively.",
+            "start": 0,
+            "end": 115,
+            "status": "verified",
+            "section": "Experiments > Analysis",
+            "paragraph_id_origin": "jats_p_id",
+            "surface": "map"
+          }
+        }
+      ],
+      "edges": []
+    },
+    "evidence": [
+      {
+        "node_id": "E-0002",
+        "label": "TACRED",
+        "type": "dataset",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "abstract-p001",
+        "quote": "In experiments with representative sentence-level relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8, the proposed method achieves F1-scores of 74.9%, 91.2%, and 90.5%, respectively, which are state-of-the-art performances.",
+        "offset": [
+          1452,
+          1704
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0002",
+        "label": "TACRED",
+        "type": "dataset",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "dataset-and-evaluation-measure-p024",
+        "quote": "The TACRED dataset includes dependency trees analyzed with the Stanford parser.",
+        "offset": [
+          447,
+          526
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0002",
+        "label": "TACRED",
+        "type": "dataset",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "dataset-and-evaluation-measure-p025",
+        "quote": "Re-TACRED: While TACRED is a dataset constructed through human annotation, it includes approximately 25% incorrect labels.",
+        "offset": [
+          0,
+          122
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0002",
+        "label": "TACRED",
+        "type": "dataset",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "dataset-and-evaluation-measure-p026",
+        "quote": "SemEval 2010 Task 8 dataset: Similar to TACRED, the SemEval 2010 Task 8 dataset is designed for sentence-level relation extraction.",
+        "offset": [
+          0,
+          131
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0002",
+        "label": "TACRED",
+        "type": "dataset",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "table-7",
+        "quote": "Performance comparison based on syntactic information utilization methods on the TACRED dataset.All models used the RoBERTa-base model as the encoder.",
+        "offset": [
+          0,
+          150
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0002",
+        "label": "TACRED",
+        "type": "dataset",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "conclusion-p048",
+        "quote": "The proposed method outperforms existing dependency-based methods on popular relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8.",
+        "offset": [
+          191,
+          348
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0002",
+        "label": "TACRED",
+        "type": "dataset",
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec5dot4-entropy-28-00069-p071",
+        "quote": "To be clear, Figure 4 only compares the F1 scores of PCRE with the two strongest competing methods among baselines, MTB and MultiPrompt, where we set the number of unseen relations to 40 and 20 for the FewRel and TACRED datasets, respectively.",
+        "offset": [
+          146,
+          389
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0002",
+        "label": "TACRED",
+        "type": "dataset",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "introduction-p007",
+        "quote": "In experiments conducted using popular datasets for sentence-level relation extraction, such as TACRED, Re-TACRED, and SemEval-2010, we demonstrate the superiority of the proposed method.",
+        "offset": [
+          0,
+          187
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0002",
+        "label": "TACRED",
+        "type": "dataset",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "dataset-and-evaluation-measure-p023",
+        "quote": "To evaluate the proposed method, we select TACRED (), Re-TACRED () and SemEval 2010 Task 8 dataset ().",
+        "offset": [
+          0,
+          102
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0002",
+        "label": "TACRED",
+        "type": "dataset",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "dataset-and-evaluation-measure-p024",
+        "quote": "TACRED: TACRED is a popular large annotated dataset for sentence-level relation extraction, used in the Text Analysis Conference Knowledge Base Population challenge (TAC-KBP).",
+        "offset": [
+          0,
+          175
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0002",
+        "label": "TACRED",
+        "type": "dataset",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "dataset-and-evaluation-measure-p024",
+        "quote": "TACRED: TACRED is a popular large annotated dataset for sentence-level relation extraction, used in the Text Analysis Conference Knowledge Base Population challenge (TAC-KBP).",
+        "offset": [
+          0,
+          175
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0002",
+        "label": "TACRED",
+        "type": "dataset",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "dataset-and-evaluation-measure-p024",
+        "quote": "TACRED covers 42 relation types (including the ‘no_relation’ class) and 16 entity types.",
+        "offset": [
+          176,
+          264
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0007",
+        "label": "BERT",
+        "type": "method",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "implementation-details-p029",
+        "quote": "We conduct experiments with three popular pre-trained language models: BERT (), ELECTRA (), and RoBERTa ().",
+        "offset": [
+          0,
+          107
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0007",
+        "label": "BERT",
+        "type": "method",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "experimental-results-p031",
+        "quote": "Table 2 illustrates the relation extraction performance improvement from applying entity-centric dependency trees (EDT) to three of the most popular pre-trained language models: BERT (), ELECTRA (), and RoBERTa ().",
+        "offset": [
+          0,
+          214
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0007",
+        "label": "BERT",
+        "type": "method",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "experimental-results-p035",
+        "quote": "LM-based methods: TRE (Transformer for Relation Extraction) (), Indicator-aware (), EPGNN (Entity Pair Graph based Neural Network) (), Entity-aware (), ERNIE (Enhanced language RepresentatioN with Informative Entities) (), KnowBERT (Knowledge enhanced Bidirectional Encoder Representation from Transformers) (), BERT-MTB (Bidirectional Encoder Representation from Transformers - Matching The Blanks) (), CP (), SpanBERT (Span Bidirectional Encoder Representation from Transformers) (), DeNERT-KG (Compound of Deep Q-Network, Named Entity Recognition, BERT, and Knowledge Graph) (), LUKE (Language Understanding with Knowledge-based Embeddings) (), Typed-marker (), RECENT (RElation Classification with ENtity Type restriction) (), DeepStruct (), GPT-RE (Chat Generative Pre-trained Transformers (ChatGPT) based Relation Extraction) ().",
+        "offset": [
+          0,
+          835
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0007",
+        "label": "BERT",
+        "type": "method",
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec1-entropy-28-00069-p006",
+        "quote": "In a notable study, Chen et al. successfully employ the pre-trained BERT model to encode relational instances and relation descriptions, respectively, and generate zero-shot predictions by matching their representations [].",
+        "offset": [
+          120,
+          343
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0007",
+        "label": "BERT",
+        "type": "method",
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec2dot1-entropy-28-00069-p017",
+        "quote": "To make use of knowledge in pre-trained BERT model directly, Chen et al. propose a ZS-BERT model to handle zero-shot relation extraction via attribute representation learning [].",
+        "offset": [
+          0,
+          178
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0007",
+        "label": "BERT",
+        "type": "method",
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec2dot1-entropy-28-00069-p017",
+        "quote": "The representations for instances and relation descriptions can be derived from the BERT model, and ZS-BERT learns to match instance representations with description representations.",
+        "offset": [
+          179,
+          361
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0007",
+        "label": "BERT",
+        "type": "method",
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec2dot1-entropy-28-00069-p017",
+        "quote": "However, Xu et al. still fail to bridge the gap between the pre-training task of BERT and the task of relation extraction [].",
+        "offset": [
+          790,
+          915
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0007",
+        "label": "BERT",
+        "type": "method",
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec2dot3-entropy-28-00069-p022",
+        "quote": "Zhang et al. propose IS-BERT by adding an additional convolutional neural network layer on top of BERT and maximize the agreement between the global sentence representation and the corresponding local contextual representation [].",
+        "offset": [
+          240,
+          470
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0007",
+        "label": "BERT",
+        "type": "method",
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec2dot3-entropy-28-00069-p023",
+        "quote": "In summary, while existing zero-shot relation extraction methods either reformulate the task into reading comprehension or entailment [,], or rely on matching instance and description representations learned from BERT [,], they often overlook the structural alignment between instances and semantic descriptions during representation learning.",
+        "offset": [
+          0,
+          343
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0007",
+        "label": "BERT",
+        "type": "method",
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec4dot1-entropy-28-00069-p036",
+        "quote": "In this paper, we employ a pre-trained BERT model [] as our relation extraction model (other pre-trained language models can also be harnessed as the backbone encoder), denoted as M.",
+        "offset": [
+          154,
+          336
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0007",
+        "label": "BERT",
+        "type": "method",
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec4dot1-entropy-28-00069-p039",
+        "quote": "Despite the success of fine-tuning a pre-trained BERT model, some recent studies found the significant gap of objective forms in masked language pre-training and the aforementioned fine-tuning restricts taking full advantage of knowledge in pre-trained language models [].",
+        "offset": [
+          174,
+          446
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0007",
+        "label": "BERT",
+        "type": "method",
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec4dot2dot2-entropy-28-00069-p048",
+        "quote": "To reshape the feature space of the pre-trained BERT model, we design an instance-level contrastive learning objective to pull two views of an instance together and push apart from other instances.",
+        "offset": [
+          0,
+          197
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0004",
+        "label": "F1",
+        "type": "metric",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "abstract-p001",
+        "quote": "In experiments with representative sentence-level relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8, the proposed method achieves F1-scores of 74.9%, 91.2%, and 90.5%, respectively, which are state-of-the-art performances.",
+        "offset": [
+          1452,
+          1704
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0004",
+        "label": "F1",
+        "type": "metric",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "dataset-and-evaluation-measure-p028",
+        "quote": "To evaluate the experimental results, we adopt the standard micro precision (P), recall (R), and F1-score (F1).",
+        "offset": [
+          0,
+          111
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0004",
+        "label": "F1",
+        "type": "metric",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "dataset-and-evaluation-measure-p028",
+        "quote": "To evaluate the experimental results, we adopt the standard micro precision (P), recall (R), and F1-score (F1).",
+        "offset": [
+          0,
+          111
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0004",
+        "label": "F1",
+        "type": "metric",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "dataset-and-evaluation-measure-p028",
+        "quote": "To evaluate the experimental results, we adopt the standard micro precision (P), recall (R), and F1-score (F1).",
+        "offset": [
+          0,
+          111
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0004",
+        "label": "F1",
+        "type": "metric",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "dataset-and-evaluation-measure-p028",
+        "quote": "All experimental results are obtained by averaging the results over five independent trials. \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} \\begin{eqnarray*}P= \\frac{#~of~correct~predict}{#~of~all~triple~in~the~model~predict} \\end{eqnarray*}\\end{document}P=#ofcorrectpredict#ofalltripleinthemodelpredict (14)\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} \\begin{eqnarray*}R= \\frac{#~of~correct~predict}{#~of~all~triple~in~the~dataset} \\end{eqnarray*}\\end{document}R=#ofcorrectpredict#ofalltripleinthedataset \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} \\begin{eqnarray*}F1= \\frac{2PR}{P+R} . \\end{eqnarray*}\\end{document}F1=2PRP+R.",
+        "offset": [
+          112,
+          1291
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0004",
+        "label": "F1",
+        "type": "metric",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "dataset-and-evaluation-measure-p028",
+        "quote": "All experimental results are obtained by averaging the results over five independent trials. \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} \\begin{eqnarray*}P= \\frac{#~of~correct~predict}{#~of~all~triple~in~the~model~predict} \\end{eqnarray*}\\end{document}P=#ofcorrectpredict#ofalltripleinthemodelpredict (14)\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} \\begin{eqnarray*}R= \\frac{#~of~correct~predict}{#~of~all~triple~in~the~dataset} \\end{eqnarray*}\\end{document}R=#ofcorrectpredict#ofalltripleinthedataset \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{upgreek} \\usepackage{mathrsfs} \\setlength{\\oddsidemargin}{-69pt} \\begin{document} \\begin{eqnarray*}F1= \\frac{2PR}{P+R} . \\end{eqnarray*}\\end{document}F1=2PRP+R.",
+        "offset": [
+          112,
+          1291
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0004",
+        "label": "F1",
+        "type": "metric",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "experimental-results-p038",
+        "quote": "The proposed method shows the best performance with an F1 score of 91.2%.",
+        "offset": [
+          61,
+          134
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0004",
+        "label": "F1",
+        "type": "metric",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "experimental-results-p038",
+        "quote": "The proposed method shows the best performance with an F1 score of 91.2%.",
+        "offset": [
+          61,
+          134
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0004",
+        "label": "F1",
+        "type": "metric",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "experimental-results-p038",
+        "quote": "Compared with the experimental results on TACRED, the proposed method shows an F1 score improvement of 15.3 points.",
+        "offset": [
+          442,
+          557
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0004",
+        "label": "F1",
+        "type": "metric",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "experimental-results-p038",
+        "quote": "Compared with the experimental results on TACRED, the proposed method shows an F1 score improvement of 15.3 points.",
+        "offset": [
+          442,
+          557
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0004",
+        "label": "F1",
+        "type": "metric",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "analysis-p042",
+        "quote": "The F1 score dropped by 0.8 points when we removed the SDA, resulting in an F1 score of 72.4%.",
+        "offset": [
+          250,
+          344
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0004",
+        "label": "F1",
+        "type": "metric",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "analysis-p042",
+        "quote": "The F1 score dropped by 0.8 points when we removed the SDA, resulting in an F1 score of 72.4%.",
+        "offset": [
+          250,
+          344
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0049",
+        "label": "MAP",
+        "type": "metric",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "fig-4",
+        "quote": "Heat map visualizing attention weights.The red and blue fonts denote the subject and object entities, respectively.",
+        "offset": [
+          0,
+          115
+        ],
+        "strength": "direct"
+      },
+      {
+        "node_id": "E-0049",
+        "label": "MAP",
+        "type": "metric",
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec3dot2-entropy-28-00069-p030",
+        "quote": "Instead of using handcrafted verbalizers, we map each seen relation to a learnable virtual token.",
+        "offset": [
+          56,
+          153
+        ],
+        "strength": "direct"
+      }
+    ],
+    "undetermined": []
+  },
+  {
+    "id": "Q2",
+    "question": "Which methods are connected to TACRED, and on what evidence?",
+    "op": "neighbors",
+    "params": {
+      "node": "TACRED",
+      "direction": "in"
+    },
+    "status": "answered",
+    "answer": {
+      "node": {
+        "id": "E-0002",
+        "type": "dataset",
+        "label": "TACRED",
+        "aliases": [],
+        "sources": [
+          "10.3390/e28010069",
+          "10.7717/peerj-cs.2311"
+        ],
+        "evidence": {
+          "source_id": "10.7717/peerj-cs.2311",
+          "paragraph_id": "abstract-p001",
+          "quote": "In experiments with representative sentence-level relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8, the proposed method achieves F1-scores of 74.9%, 91.2%, and 90.5%, respectively, which are state-of-the-art performances.",
+          "start": 1452,
+          "end": 1704,
+          "status": "verified",
+          "section": "Abstract",
+          "paragraph_id_origin": "synthesized_section_ordinal",
+          "surface": "TACRED"
+        }
+      },
+      "neighbors": [
+        {
+          "edge_type": "evaluates_on",
+          "direction": "in",
+          "node": {
+            "id": "E-0006",
+            "type": "method",
+            "label": "EDT",
+            "aliases": [],
+            "sources": [
+              "10.7717/peerj-cs.2311"
+            ],
+            "evidence": {
+              "source_id": "10.7717/peerj-cs.2311",
+              "paragraph_id": "fig-3",
+              "quote": "The overall architecture of the EDT based relation extraction model.",
+              "start": 0,
+              "end": 68,
+              "status": "verified",
+              "section": "Methodology > Relation extraction model",
+              "paragraph_id_origin": "jats_p_id",
+              "surface": "EDT"
+            }
+          }
+        },
+        {
+          "edge_type": "evaluates_on",
+          "direction": "in",
+          "node": {
+            "id": "E-0001",
+            "type": "method",
+            "label": "PCRE",
+            "aliases": [],
+            "sources": [
+              "10.3390/e28010069"
+            ],
+            "evidence": {
+              "source_id": "10.3390/e28010069",
+              "paragraph_id": "abstract-p001",
+              "quote": "To this end, we investigate a Prompt-Contrastive learning perspective for Relation Extraction under a zero-shot setting, namely PCRE.",
+              "start": 890,
+              "end": 1023,
+              "status": "verified",
+              "section": "Abstract",
+              "paragraph_id_origin": "synthesized_section_ordinal",
+              "surface": "PCRE"
+            }
+          }
+        }
+      ],
+      "count": 2
+    },
+    "reason": null,
+    "subgraph": {
+      "nodes": [
+        {
+          "id": "E-0001",
+          "type": "method",
+          "label": "PCRE",
+          "aliases": [],
+          "sources": [
+            "10.3390/e28010069"
+          ],
+          "evidence": {
+            "source_id": "10.3390/e28010069",
+            "paragraph_id": "abstract-p001",
+            "quote": "To this end, we investigate a Prompt-Contrastive learning perspective for Relation Extraction under a zero-shot setting, namely PCRE.",
+            "start": 890,
+            "end": 1023,
+            "status": "verified",
+            "section": "Abstract",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "PCRE"
+          }
+        },
+        {
+          "id": "E-0002",
+          "type": "dataset",
+          "label": "TACRED",
+          "aliases": [],
+          "sources": [
+            "10.3390/e28010069",
+            "10.7717/peerj-cs.2311"
+          ],
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "abstract-p001",
+            "quote": "In experiments with representative sentence-level relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8, the proposed method achieves F1-scores of 74.9%, 91.2%, and 90.5%, respectively, which are state-of-the-art performances.",
+            "start": 1452,
+            "end": 1704,
+            "status": "verified",
+            "section": "Abstract",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "TACRED"
+          }
+        },
+        {
+          "id": "E-0006",
+          "type": "method",
+          "label": "EDT",
+          "aliases": [],
+          "sources": [
+            "10.7717/peerj-cs.2311"
+          ],
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "fig-3",
+            "quote": "The overall architecture of the EDT based relation extraction model.",
+            "start": 0,
+            "end": 68,
+            "status": "verified",
+            "section": "Methodology > Relation extraction model",
+            "paragraph_id_origin": "jats_p_id",
+            "surface": "EDT"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "R-0022",
+          "type": "evaluates_on",
+          "subject": "E-0006",
+          "subject_label": "EDT",
+          "object": "E-0002",
+          "object_label": "TACRED",
+          "condition": "TACRED test set; table caption",
+          "asserted": true,
+          "strength": "direct",
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "table-3",
+            "quote": "Performance comparison between EDT and previous models on TACRED.",
+            "start": 0,
+            "end": 65,
+            "status": "verified",
+            "section": "Experiments > Experimental results",
+            "paragraph_id_origin": "jats_p_id",
+            "surface": "",
+            "strength": "direct",
+            "voice": "own",
+            "voice_reason": "author-self statement",
+            "cue": "evaluates_on"
+          }
+        },
+        {
+          "id": "R-0030",
+          "type": "evaluates_on",
+          "subject": "E-0001",
+          "subject_label": "PCRE",
+          "object": "E-0002",
+          "object_label": "TACRED",
+          "condition": "20 unseen relations; few-shot settings",
+          "asserted": true,
+          "strength": "direct",
+          "evidence": {
+            "source_id": "10.3390/e28010069",
+            "paragraph_id": "sec5dot4-entropy-28-00069-p071",
+            "quote": "To be clear, Figure 4 only compares the F1 scores of PCRE with the two strongest competing methods among baselines, MTB and MultiPrompt, where we set the number of unseen relations to 40 and 20 for the FewRel and TACRED datasets, respectively.",
+            "start": 146,
+            "end": 389,
+            "status": "verified",
+            "section": "5. Experiments > 5.4. Few-Shot Analysis",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "",
+            "strength": "direct",
+            "voice": "own",
+            "voice_reason": "author-self statement",
+            "cue": "evaluates_on"
+          }
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "edge_id": "R-0022",
+        "type": "evaluates_on",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "table-3",
+        "quote": "Performance comparison between EDT and previous models on TACRED.",
+        "offset": [
+          0,
+          65
+        ],
+        "strength": "direct"
+      },
+      {
+        "edge_id": "R-0030",
+        "type": "evaluates_on",
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec5dot4-entropy-28-00069-p071",
+        "quote": "To be clear, Figure 4 only compares the F1 scores of PCRE with the two strongest competing methods among baselines, MTB and MultiPrompt, where we set the number of unseen relations to 40 and 20 for the FewRel and TACRED datasets, respectively.",
+        "offset": [
+          146,
+          389
+        ],
+        "strength": "direct"
+      }
+    ],
+    "undetermined": []
+  },
+  {
+    "id": "Q3",
+    "question": "How is PCRE connected to EDT?",
+    "op": "path",
+    "params": {
+      "from": "PCRE",
+      "to": "EDT",
+      "max_depth": 3
+    },
+    "status": "answered",
+    "answer": {
+      "hops": 2,
+      "steps": [
+        {
+          "id": "R-0030",
+          "type": "evaluates_on",
+          "subject": "E-0001",
+          "subject_label": "PCRE",
+          "object": "E-0002",
+          "object_label": "TACRED",
+          "condition": "20 unseen relations; few-shot settings",
+          "asserted": true,
+          "strength": "direct",
+          "evidence": {
+            "source_id": "10.3390/e28010069",
+            "paragraph_id": "sec5dot4-entropy-28-00069-p071",
+            "quote": "To be clear, Figure 4 only compares the F1 scores of PCRE with the two strongest competing methods among baselines, MTB and MultiPrompt, where we set the number of unseen relations to 40 and 20 for the FewRel and TACRED datasets, respectively.",
+            "start": 146,
+            "end": 389,
+            "status": "verified",
+            "section": "5. Experiments > 5.4. Few-Shot Analysis",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "",
+            "strength": "direct",
+            "voice": "own",
+            "voice_reason": "author-self statement",
+            "cue": "evaluates_on"
+          }
+        },
+        {
+          "id": "R-0022",
+          "type": "evaluates_on",
+          "subject": "E-0006",
+          "subject_label": "EDT",
+          "object": "E-0002",
+          "object_label": "TACRED",
+          "condition": "TACRED test set; table caption",
+          "asserted": true,
+          "strength": "direct",
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "table-3",
+            "quote": "Performance comparison between EDT and previous models on TACRED.",
+            "start": 0,
+            "end": 65,
+            "status": "verified",
+            "section": "Experiments > Experimental results",
+            "paragraph_id_origin": "jats_p_id",
+            "surface": "",
+            "strength": "direct",
+            "voice": "own",
+            "voice_reason": "author-self statement",
+            "cue": "evaluates_on"
+          }
+        }
+      ]
+    },
+    "subgraph": {
+      "nodes": [
+        {
+          "id": "E-0001",
+          "type": "method",
+          "label": "PCRE",
+          "aliases": [],
+          "sources": [
+            "10.3390/e28010069"
+          ],
+          "evidence": {
+            "source_id": "10.3390/e28010069",
+            "paragraph_id": "abstract-p001",
+            "quote": "To this end, we investigate a Prompt-Contrastive learning perspective for Relation Extraction under a zero-shot setting, namely PCRE.",
+            "start": 890,
+            "end": 1023,
+            "status": "verified",
+            "section": "Abstract",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "PCRE"
+          }
+        },
+        {
+          "id": "E-0002",
+          "type": "dataset",
+          "label": "TACRED",
+          "aliases": [],
+          "sources": [
+            "10.3390/e28010069",
+            "10.7717/peerj-cs.2311"
+          ],
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "abstract-p001",
+            "quote": "In experiments with representative sentence-level relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8, the proposed method achieves F1-scores of 74.9%, 91.2%, and 90.5%, respectively, which are state-of-the-art performances.",
+            "start": 1452,
+            "end": 1704,
+            "status": "verified",
+            "section": "Abstract",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "TACRED"
+          }
+        },
+        {
+          "id": "E-0006",
+          "type": "method",
+          "label": "EDT",
+          "aliases": [],
+          "sources": [
+            "10.7717/peerj-cs.2311"
+          ],
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "fig-3",
+            "quote": "The overall architecture of the EDT based relation extraction model.",
+            "start": 0,
+            "end": 68,
+            "status": "verified",
+            "section": "Methodology > Relation extraction model",
+            "paragraph_id_origin": "jats_p_id",
+            "surface": "EDT"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "R-0030",
+          "type": "evaluates_on",
+          "subject": "E-0001",
+          "subject_label": "PCRE",
+          "object": "E-0002",
+          "object_label": "TACRED",
+          "condition": "20 unseen relations; few-shot settings",
+          "asserted": true,
+          "strength": "direct",
+          "evidence": {
+            "source_id": "10.3390/e28010069",
+            "paragraph_id": "sec5dot4-entropy-28-00069-p071",
+            "quote": "To be clear, Figure 4 only compares the F1 scores of PCRE with the two strongest competing methods among baselines, MTB and MultiPrompt, where we set the number of unseen relations to 40 and 20 for the FewRel and TACRED datasets, respectively.",
+            "start": 146,
+            "end": 389,
+            "status": "verified",
+            "section": "5. Experiments > 5.4. Few-Shot Analysis",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "",
+            "strength": "direct",
+            "voice": "own",
+            "voice_reason": "author-self statement",
+            "cue": "evaluates_on"
+          }
+        },
+        {
+          "id": "R-0022",
+          "type": "evaluates_on",
+          "subject": "E-0006",
+          "subject_label": "EDT",
+          "object": "E-0002",
+          "object_label": "TACRED",
+          "condition": "TACRED test set; table caption",
+          "asserted": true,
+          "strength": "direct",
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "table-3",
+            "quote": "Performance comparison between EDT and previous models on TACRED.",
+            "start": 0,
+            "end": 65,
+            "status": "verified",
+            "section": "Experiments > Experimental results",
+            "paragraph_id_origin": "jats_p_id",
+            "surface": "",
+            "strength": "direct",
+            "voice": "own",
+            "voice_reason": "author-self statement",
+            "cue": "evaluates_on"
+          }
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "edge_id": "R-0030",
+        "type": "evaluates_on",
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec5dot4-entropy-28-00069-p071",
+        "quote": "To be clear, Figure 4 only compares the F1 scores of PCRE with the two strongest competing methods among baselines, MTB and MultiPrompt, where we set the number of unseen relations to 40 and 20 for the FewRel and TACRED datasets, respectively.",
+        "offset": [
+          146,
+          389
+        ],
+        "strength": "direct"
+      },
+      {
+        "edge_id": "R-0022",
+        "type": "evaluates_on",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "table-3",
+        "quote": "Performance comparison between EDT and previous models on TACRED.",
+        "offset": [
+          0,
+          65
+        ],
+        "strength": "direct"
+      }
+    ],
+    "undetermined": []
+  },
+  {
+    "id": "Q4",
+    "question": "Do the papers report the same metric with different values?",
+    "op": "conflicts",
+    "params": {},
+    "status": "empty",
+    "answer": null,
+    "reason": "no cross-paper numeric conflict detected",
+    "subgraph": {
+      "nodes": [],
+      "edges": []
+    },
+    "evidence": [],
+    "undetermined": []
+  },
+  {
+    "id": "Q5",
+    "question": "Which relations rest on indirect or inferred evidence only?",
+    "op": "evidence_audit",
+    "params": {},
+    "status": "answered",
+    "answer": {
+      "direct": 14,
+      "indirect": 0,
+      "inferred": 0,
+      "weakest_edges": []
+    },
+    "subgraph": {
+      "nodes": [
+        {
+          "id": "E-0001",
+          "type": "method",
+          "label": "PCRE",
+          "aliases": [],
+          "sources": [
+            "10.3390/e28010069"
+          ],
+          "evidence": {
+            "source_id": "10.3390/e28010069",
+            "paragraph_id": "abstract-p001",
+            "quote": "To this end, we investigate a Prompt-Contrastive learning perspective for Relation Extraction under a zero-shot setting, namely PCRE.",
+            "start": 890,
+            "end": 1023,
+            "status": "verified",
+            "section": "Abstract",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "PCRE"
+          }
+        },
+        {
+          "id": "E-0002",
+          "type": "dataset",
+          "label": "TACRED",
+          "aliases": [],
+          "sources": [
+            "10.3390/e28010069",
+            "10.7717/peerj-cs.2311"
+          ],
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "abstract-p001",
+            "quote": "In experiments with representative sentence-level relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8, the proposed method achieves F1-scores of 74.9%, 91.2%, and 90.5%, respectively, which are state-of-the-art performances.",
+            "start": 1452,
+            "end": 1704,
+            "status": "verified",
+            "section": "Abstract",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "TACRED"
+          }
+        },
+        {
+          "id": "E-0005",
+          "type": "dataset",
+          "label": "SemEval 2010 Task 8",
+          "aliases": [],
+          "sources": [
+            "10.7717/peerj-cs.2311"
+          ],
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "abstract-p001",
+            "quote": "In experiments with representative sentence-level relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8, the proposed method achieves F1-scores of 74.9%, 91.2%, and 90.5%, respectively, which are state-of-the-art performances.",
+            "start": 1452,
+            "end": 1704,
+            "status": "verified",
+            "section": "Abstract",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "SemEval 2010 Task 8"
+          }
+        },
+        {
+          "id": "E-0006",
+          "type": "method",
+          "label": "EDT",
+          "aliases": [],
+          "sources": [
+            "10.7717/peerj-cs.2311"
+          ],
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "fig-3",
+            "quote": "The overall architecture of the EDT based relation extraction model.",
+            "start": 0,
+            "end": 68,
+            "status": "verified",
+            "section": "Methodology > Relation extraction model",
+            "paragraph_id_origin": "jats_p_id",
+            "surface": "EDT"
+          }
+        },
+        {
+          "id": "E-0009",
+          "type": "method",
+          "label": "AGGCN",
+          "aliases": [
+            "Attention Guided Graph Convolutional Network"
+          ],
+          "sources": [
+            "10.7717/peerj-cs.2311"
+          ],
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "experimental-results-p034",
+            "quote": "Dependency-based methods: C-GCN (Contextualized Graph Convolutional Network) (), AGGCN (Attention Guided Graph Convolutional Network) (), BT-LSTM (Bidirectional Tree-structured Long Short-term Memory) (), DPRI (Data Partition and Representation Integration) (), GMAN (Gated Multi-window Attention Network) (), DDT-REM (Relation Extraction Model with Dual Dependency Trees) (), MDR-GCN (Graph Convolutional Network with Multiple Dependency Representations) (), ADPGCN (Attention Dual-Path Graph Convolutional Network) (), DAGCN (Dual Attention Graph Convolutional Network) ()",
+            "start": 0,
+            "end": 574,
+            "status": "verified",
+            "section": "Experiments > Experimental results",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "AGGCN"
+          }
+        },
+        {
+          "id": "E-0010",
+          "type": "dataset",
+          "label": "FewRel",
+          "aliases": [],
+          "sources": [
+            "10.3390/e28010069"
+          ],
+          "evidence": {
+            "source_id": "10.3390/e28010069",
+            "paragraph_id": "sec5dot1dot1-entropy-28-00069-p058",
+            "quote": "FewRel consists of relations primarily from Wikipedia biographies, covering person-related facts such as place of birth, employer, spouse, and education, containing 80 relations with 700 annotated instances per relation.",
+            "start": 0,
+            "end": 220,
+            "status": "verified",
+            "section": "5. Experiments > 5.1. Experimental Setup > 5.1.1. Datasets",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "FewRel"
+          }
+        },
+        {
+          "id": "E-0011",
+          "type": "method",
+          "label": "MultiPrompt",
+          "aliases": [],
+          "sources": [
+            "10.3390/e28010069"
+          ],
+          "evidence": {
+            "source_id": "10.3390/e28010069",
+            "paragraph_id": "sec5dot1dot3-entropy-28-00069-p063",
+            "quote": "Additionally, we employ prompt-based approaches as our competing methods, which can activate the internal knowledge in pre-trained language models for zero-shot relation extraction, including RelationPrompt [] and MultiPrompt [].",
+            "start": 460,
+            "end": 689,
+            "status": "verified",
+            "section": "5. Experiments > 5.1. Experimental Setup > 5.1.3. Competing Methods",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "MultiPrompt"
+          }
+        },
+        {
+          "id": "E-0013",
+          "type": "method",
+          "label": "RoBERTa",
+          "aliases": [],
+          "sources": [
+            "10.7717/peerj-cs.2311"
+          ],
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "implementation-details-p029",
+            "quote": "We conduct experiments with three popular pre-trained language models: BERT (), ELECTRA (), and RoBERTa ().",
+            "start": 0,
+            "end": 107,
+            "status": "verified",
+            "section": "Experiments > Implementation details",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "RoBERTa"
+          }
+        },
+        {
+          "id": "E-0014",
+          "type": "dataset",
+          "label": "Re-TACRED",
+          "aliases": [],
+          "sources": [
+            "10.7717/peerj-cs.2311"
+          ],
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "abstract-p001",
+            "quote": "In experiments with representative sentence-level relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8, the proposed method achieves F1-scores of 74.9%, 91.2%, and 90.5%, respectively, which are state-of-the-art performances.",
+            "start": 1452,
+            "end": 1704,
+            "status": "verified",
+            "section": "Abstract",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "Re-TACRED"
+          }
+        },
+        {
+          "id": "E-0021",
+          "type": "method",
+          "label": "LUKE",
+          "aliases": [],
+          "sources": [
+            "10.7717/peerj-cs.2311"
+          ],
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "experimental-results-p035",
+            "quote": "LM-based methods: TRE (Transformer for Relation Extraction) (), Indicator-aware (), EPGNN (Entity Pair Graph based Neural Network) (), Entity-aware (), ERNIE (Enhanced language RepresentatioN with Informative Entities) (), KnowBERT (Knowledge enhanced Bidirectional Encoder Representation from Transformers) (), BERT-MTB (Bidirectional Encoder Representation from Transformers - Matching The Blanks) (), CP (), SpanBERT (Span Bidirectional Encoder Representation from Transformers) (), DeNERT-KG (Compound of Deep Q-Network, Named Entity Recognition, BERT, and Knowledge Graph) (), LUKE (Language Understanding with Knowledge-based Embeddings) (), Typed-marker (), RECENT (RElation Classification with ENtity Type restriction) (), DeepStruct (), GPT-RE (Chat Generative Pre-trained Transformers (ChatGPT) based Relation Extraction) ().",
+            "start": 0,
+            "end": 835,
+            "status": "verified",
+            "section": "Experiments > Experimental results",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "LUKE"
+          }
+        },
+        {
+          "id": "E-0027",
+          "type": "method",
+          "label": "MTB",
+          "aliases": [],
+          "sources": [
+            "10.3390/e28010069"
+          ],
+          "evidence": {
+            "source_id": "10.3390/e28010069",
+            "paragraph_id": "sec5dot1dot3-entropy-28-00069-p063",
+            "quote": "Two representation-based methods ZS-BERT [] and MTB [] are employed for comparison, which predict the relation by searching the closest description to an instance.",
+            "start": 296,
+            "end": 459,
+            "status": "verified",
+            "section": "5. Experiments > 5.1. Experimental Setup > 5.1.3. Competing Methods",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "MTB"
+          }
+        },
+        {
+          "id": "E-0038",
+          "type": "method",
+          "label": "EDT RoBERTa-base",
+          "aliases": [],
+          "sources": [
+            "10.7717/peerj-cs.2311"
+          ],
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "experimental-results-p036",
+            "quote": "Particularly, when compared with models using base-scale language models such as TRE, ERNIE, CP, Know-BERT, and DeNERT, the EDT RoBERTa-base model of the same scale achieves the highest performance.",
+            "start": 1138,
+            "end": 1336,
+            "status": "verified",
+            "section": "Experiments > Experimental results",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "EDT RoBERTa-base"
+          }
+        },
+        {
+          "id": "E-0117",
+          "type": "task",
+          "label": "zero-shot relation extraction",
+          "aliases": [],
+          "sources": [
+            "10.3390/e28010069"
+          ],
+          "evidence": {
+            "source_id": "10.3390/e28010069",
+            "paragraph_id": "sec3-entropy-28-00069-p025",
+            "quote": "In this section, we give a formal definition for the task of zero-shot relation extraction (ZSRE), and then introduce the workflow of our proposed framework PCRE.",
+            "start": 0,
+            "end": 162,
+            "status": "verified",
+            "section": "3. Preliminary",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": ""
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "R-0019",
+          "type": "outperforms",
+          "subject": "E-0006",
+          "subject_label": "EDT",
+          "object": "E-0009",
+          "object_label": "AGGCN",
+          "condition": "not stated in this sentence (the comparison section reports TACRED)",
+          "asserted": true,
+          "strength": "direct",
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "experimental-results-p036",
+            "quote": "The proposed method with EDT significantly outperforms AGGCN and exceeds the performance of all dependency-based methods.",
+            "start": 535,
+            "end": 656,
+            "status": "verified",
+            "section": "Experiments > Experimental results",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "",
+            "strength": "direct",
+            "voice": "own",
+            "voice_reason": "author-self statement",
+            "cue": "outperforms"
+          }
+        },
+        {
+          "id": "R-0020",
+          "type": "outperforms",
+          "subject": "E-0038",
+          "subject_label": "EDT RoBERTa-base",
+          "object": "E-0021",
+          "object_label": "LUKE",
+          "condition": "0.5 point margin; dataset not stated in this sentence",
+          "asserted": true,
+          "strength": "direct",
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "experimental-results-p036",
+            "quote": "Even the EDT RoBERTa-base model outperforms LUKE by 0.5 points despite being smaller in scale.",
+            "start": 1471,
+            "end": 1565,
+            "status": "verified",
+            "section": "Experiments > Experimental results",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "",
+            "strength": "direct",
+            "voice": "own",
+            "voice_reason": "author-self statement",
+            "cue": "outperforms"
+          }
+        },
+        {
+          "id": "R-0021",
+          "type": "uses",
+          "subject": "E-0006",
+          "subject_label": "EDT",
+          "object": "E-0013",
+          "object_label": "RoBERTa",
+          "condition": "combination of RoBERTa and EDT",
+          "asserted": true,
+          "strength": "direct",
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "experimental-results-p031",
+            "quote": "Since the performance improvement is most pronounced with RoBERTa, comparisons with other models are conducted using the combination of RoBERTa and EDT.",
+            "start": 822,
+            "end": 974,
+            "status": "verified",
+            "section": "Experiments > Experimental results",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "",
+            "strength": "direct",
+            "voice": "own",
+            "voice_reason": "author-self statement",
+            "cue": "uses"
+          }
+        },
+        {
+          "id": "R-0022",
+          "type": "evaluates_on",
+          "subject": "E-0006",
+          "subject_label": "EDT",
+          "object": "E-0002",
+          "object_label": "TACRED",
+          "condition": "TACRED test set; table caption",
+          "asserted": true,
+          "strength": "direct",
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "table-3",
+            "quote": "Performance comparison between EDT and previous models on TACRED.",
+            "start": 0,
+            "end": 65,
+            "status": "verified",
+            "section": "Experiments > Experimental results",
+            "paragraph_id_origin": "jats_p_id",
+            "surface": "",
+            "strength": "direct",
+            "voice": "own",
+            "voice_reason": "author-self statement",
+            "cue": "evaluates_on"
+          }
+        },
+        {
+          "id": "R-0023",
+          "type": "evaluates_on",
+          "subject": "E-0006",
+          "subject_label": "EDT",
+          "object": "E-0014",
+          "object_label": "Re-TACRED",
+          "condition": "Re-TACRED; table caption",
+          "asserted": true,
+          "strength": "direct",
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "table-4",
+            "quote": "Performance comparison between EDT and previous models on Re-TACRED.",
+            "start": 0,
+            "end": 68,
+            "status": "verified",
+            "section": "Experiments > Experimental results",
+            "paragraph_id_origin": "jats_p_id",
+            "surface": "",
+            "strength": "direct",
+            "voice": "own",
+            "voice_reason": "author-self statement",
+            "cue": "evaluates_on"
+          }
+        },
+        {
+          "id": "R-0024",
+          "type": "evaluates_on",
+          "subject": "E-0006",
+          "subject_label": "EDT",
+          "object": "E-0005",
+          "object_label": "SemEval 2010 Task 8",
+          "condition": "SemEval 2010 Task 8; table caption",
+          "asserted": true,
+          "strength": "direct",
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "table-5",
+            "quote": "Performance comparison between EDT and previous models on SemEval 2010 Task 8.",
+            "start": 0,
+            "end": 78,
+            "status": "verified",
+            "section": "Experiments > Experimental results",
+            "paragraph_id_origin": "jats_p_id",
+            "surface": "",
+            "strength": "direct",
+            "voice": "own",
+            "voice_reason": "author-self statement",
+            "cue": "evaluates_on"
+          }
+        },
+        {
+          "id": "R-0025",
+          "type": "applies_to",
+          "subject": "E-0001",
+          "subject_label": "PCRE",
+          "object": "E-0117",
+          "object_label": "zero-shot relation extraction",
+          "condition": "zero-shot setting",
+          "asserted": true,
+          "strength": "direct",
+          "evidence": {
+            "source_id": "10.3390/e28010069",
+            "paragraph_id": "sec3-entropy-28-00069-p025",
+            "quote": "In this section, we give a formal definition for the task of zero-shot relation extraction (ZSRE), and then introduce the workflow of our proposed framework PCRE.",
+            "start": 0,
+            "end": 162,
+            "status": "verified",
+            "section": "3. Preliminary",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "",
+            "strength": "direct",
+            "voice": "own",
+            "voice_reason": "author-self statement",
+            "cue": "applies_to"
+          }
+        },
+        {
+          "id": "R-0026",
+          "type": "compares_with",
+          "subject": "E-0001",
+          "subject_label": "PCRE",
+          "object": "E-0027",
+          "object_label": "MTB",
+          "condition": "few-shot settings; 40 unseen relations on FewRel, 20 on TACRED",
+          "asserted": true,
+          "strength": "direct",
+          "evidence": {
+            "source_id": "10.3390/e28010069",
+            "paragraph_id": "sec5dot4-entropy-28-00069-p071",
+            "quote": "To be clear, Figure 4 only compares the F1 scores of PCRE with the two strongest competing methods among baselines, MTB and MultiPrompt, where we set the number of unseen relations to 40 and 20 for the FewRel and TACRED datasets, respectively.",
+            "start": 146,
+            "end": 389,
+            "status": "verified",
+            "section": "5. Experiments > 5.4. Few-Shot Analysis",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "",
+            "strength": "direct",
+            "voice": "own",
+            "voice_reason": "author-self statement",
+            "cue": "compares_with"
+          }
+        },
+        {
+          "id": "R-0027",
+          "type": "compares_with",
+          "subject": "E-0001",
+          "subject_label": "PCRE",
+          "object": "E-0011",
+          "object_label": "MultiPrompt",
+          "condition": "few-shot settings; 40 unseen relations on FewRel, 20 on TACRED",
+          "asserted": true,
+          "strength": "direct",
+          "evidence": {
+            "source_id": "10.3390/e28010069",
+            "paragraph_id": "sec5dot4-entropy-28-00069-p071",
+            "quote": "To be clear, Figure 4 only compares the F1 scores of PCRE with the two strongest competing methods among baselines, MTB and MultiPrompt, where we set the number of unseen relations to 40 and 20 for the FewRel and TACRED datasets, respectively.",
+            "start": 146,
+            "end": 389,
+            "status": "verified",
+            "section": "5. Experiments > 5.4. Few-Shot Analysis",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "",
+            "strength": "direct",
+            "voice": "own",
+            "voice_reason": "author-self statement",
+            "cue": "compares_with"
+          }
+        },
+        {
+          "id": "R-0028",
+          "type": "evaluates_on",
+          "subject": "E-0001",
+          "subject_label": "PCRE",
+          "object": "E-0010",
+          "object_label": "FewRel",
+          "condition": "FewRel dataset; figure caption",
+          "asserted": true,
+          "strength": "direct",
+          "evidence": {
+            "source_id": "10.3390/e28010069",
+            "paragraph_id": "floats-p083",
+            "quote": "t-SNE visualization of 10 unseen relation representations derived by MultiPrompt and PCRE on FewRel dataset.",
+            "start": 0,
+            "end": 108,
+            "status": "verified",
+            "section": "Floats",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "",
+            "strength": "direct",
+            "voice": "own",
+            "voice_reason": "author-self statement",
+            "cue": "evaluates_on"
+          }
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "edge_id": "R-0019",
+        "type": "outperforms",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "experimental-results-p036",
+        "quote": "The proposed method with EDT significantly outperforms AGGCN and exceeds the performance of all dependency-based methods.",
+        "offset": [
+          535,
+          656
+        ],
+        "strength": "direct"
+      },
+      {
+        "edge_id": "R-0020",
+        "type": "outperforms",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "experimental-results-p036",
+        "quote": "Even the EDT RoBERTa-base model outperforms LUKE by 0.5 points despite being smaller in scale.",
+        "offset": [
+          1471,
+          1565
+        ],
+        "strength": "direct"
+      },
+      {
+        "edge_id": "R-0021",
+        "type": "uses",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "experimental-results-p031",
+        "quote": "Since the performance improvement is most pronounced with RoBERTa, comparisons with other models are conducted using the combination of RoBERTa and EDT.",
+        "offset": [
+          822,
+          974
+        ],
+        "strength": "direct"
+      },
+      {
+        "edge_id": "R-0022",
+        "type": "evaluates_on",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "table-3",
+        "quote": "Performance comparison between EDT and previous models on TACRED.",
+        "offset": [
+          0,
+          65
+        ],
+        "strength": "direct"
+      },
+      {
+        "edge_id": "R-0023",
+        "type": "evaluates_on",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "table-4",
+        "quote": "Performance comparison between EDT and previous models on Re-TACRED.",
+        "offset": [
+          0,
+          68
+        ],
+        "strength": "direct"
+      },
+      {
+        "edge_id": "R-0024",
+        "type": "evaluates_on",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "table-5",
+        "quote": "Performance comparison between EDT and previous models on SemEval 2010 Task 8.",
+        "offset": [
+          0,
+          78
+        ],
+        "strength": "direct"
+      },
+      {
+        "edge_id": "R-0025",
+        "type": "applies_to",
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec3-entropy-28-00069-p025",
+        "quote": "In this section, we give a formal definition for the task of zero-shot relation extraction (ZSRE), and then introduce the workflow of our proposed framework PCRE.",
+        "offset": [
+          0,
+          162
+        ],
+        "strength": "direct"
+      },
+      {
+        "edge_id": "R-0026",
+        "type": "compares_with",
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec5dot4-entropy-28-00069-p071",
+        "quote": "To be clear, Figure 4 only compares the F1 scores of PCRE with the two strongest competing methods among baselines, MTB and MultiPrompt, where we set the number of unseen relations to 40 and 20 for the FewRel and TACRED datasets, respectively.",
+        "offset": [
+          146,
+          389
+        ],
+        "strength": "direct"
+      },
+      {
+        "edge_id": "R-0027",
+        "type": "compares_with",
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "sec5dot4-entropy-28-00069-p071",
+        "quote": "To be clear, Figure 4 only compares the F1 scores of PCRE with the two strongest competing methods among baselines, MTB and MultiPrompt, where we set the number of unseen relations to 40 and 20 for the FewRel and TACRED datasets, respectively.",
+        "offset": [
+          146,
+          389
+        ],
+        "strength": "direct"
+      },
+      {
+        "edge_id": "R-0028",
+        "type": "evaluates_on",
+        "source_id": "10.3390/e28010069",
+        "paragraph_id": "floats-p083",
+        "quote": "t-SNE visualization of 10 unseen relation representations derived by MultiPrompt and PCRE on FewRel dataset.",
+        "offset": [
+          0,
+          108
+        ],
+        "strength": "direct"
+      }
+    ],
+    "undetermined": []
+  },
+  {
+    "id": "Q6",
+    "question": "Which evidence links the shared node TACRED to each paper?",
+    "op": "by_label",
+    "params": {
+      "label": "TACRED"
+    },
+    "status": "answered",
+    "answer": {
+      "node": {
+        "id": "E-0002",
+        "type": "dataset",
+        "label": "TACRED",
+        "aliases": [],
+        "sources": [
+          "10.3390/e28010069",
+          "10.7717/peerj-cs.2311"
+        ],
+        "evidence": {
+          "source_id": "10.7717/peerj-cs.2311",
+          "paragraph_id": "abstract-p001",
+          "quote": "In experiments with representative sentence-level relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8, the proposed method achieves F1-scores of 74.9%, 91.2%, and 90.5%, respectively, which are state-of-the-art performances.",
+          "start": 1452,
+          "end": 1704,
+          "status": "verified",
+          "section": "Abstract",
+          "paragraph_id_origin": "synthesized_section_ordinal",
+          "surface": "TACRED"
+        }
+      }
+    },
+    "subgraph": {
+      "nodes": [
+        {
+          "id": "E-0002",
+          "type": "dataset",
+          "label": "TACRED",
+          "aliases": [],
+          "sources": [
+            "10.3390/e28010069",
+            "10.7717/peerj-cs.2311"
+          ],
+          "evidence": {
+            "source_id": "10.7717/peerj-cs.2311",
+            "paragraph_id": "abstract-p001",
+            "quote": "In experiments with representative sentence-level relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8, the proposed method achieves F1-scores of 74.9%, 91.2%, and 90.5%, respectively, which are state-of-the-art performances.",
+            "start": 1452,
+            "end": 1704,
+            "status": "verified",
+            "section": "Abstract",
+            "paragraph_id_origin": "synthesized_section_ordinal",
+            "surface": "TACRED"
+          }
+        }
+      ],
+      "edges": []
+    },
+    "evidence": [
+      {
+        "node_id": "E-0002",
+        "source_id": "10.7717/peerj-cs.2311",
+        "paragraph_id": "abstract-p001",
+        "quote": "In experiments with representative sentence-level relation extraction datasets such as TACRED, Re-TACRED, and SemEval 2010 Task 8, the proposed method achieves F1-scores of 74.9%, 91.2%, and 90.5%, respectively, which are state-of-the-art performances.",
+        "start": 1452,
+        "end": 1704,
+        "status": "verified",
+        "section": "Abstract",
+        "paragraph_id_origin": "synthesized_section_ordinal",
+        "surface": "TACRED"
+      }
+    ],
+    "undetermined": []
+  }
+]

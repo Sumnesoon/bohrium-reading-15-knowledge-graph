@@ -1,0 +1,56 @@
+{
+  "schema_version": "kg-1.0",
+  "paragraph_id_scheme": "JATS <p id> when the publisher provides one; otherwise <section> + paragraph ordinal. These are not PDF page numbers.",
+  "offsets": "charStart/charEnd index into the whitespace-normalised paragraph text.",
+  "sources": [
+    {
+      "source_id": "10.7717/peerj-cs.2311",
+      "role": "primary",
+      "title": "Effective sentence-level relation extraction model using entity-centric dependency tree",
+      "authors": [
+        "Seongsik Park",
+        "Harksoo Kim"
+      ],
+      "doi": "10.7717/peerj-cs.2311",
+      "year": "2024",
+      "journal": "PeerJ Computer Science",
+      "license": "CC-BY",
+      "license_url": null,
+      "sha256": "d40cf1374ea3c568f4436fc292087b7d11b23882631d8489c585106ca47ced79",
+      "file_name": "primary-publisher.xml",
+      "kind": "jats",
+      "paragraph_count": 49,
+      "paragraph_id_origins": {
+        "synthesized_section_ordinal": 38,
+        "jats_p_id": 11
+      },
+      "status": "parsed"
+    },
+    {
+      "source_id": "10.3390/e28010069",
+      "role": "secondary",
+      "title": "Prompt-Contrastive Learning for Zero-Shot Relation Extraction",
+      "authors": [
+        "Xueyi Zhong",
+        "Liye Zhao",
+        "Licheng Peng",
+        "Guodong Yang",
+        "Kun Hu",
+        "Wansen Wu"
+      ],
+      "doi": "10.3390/e28010069",
+      "year": "2026",
+      "journal": "Entropy",
+      "license": "CC-BY",
+      "license_url": null,
+      "sha256": "be80645aedb50c4c2934e2dc275abea6a8484c753b28ff6877ee0726773a69a0",
+      "file_name": "secondary-publisher.xml",
+      "kind": "jats",
+      "paragraph_count": 83,
+      "paragraph_id_origins": {
+        "synthesized_section_ordinal": 83
+      },
+      "status": "parsed"
+    }
+  ]
+}

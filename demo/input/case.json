@@ -1,0 +1,105 @@
+{
+  "case_id": "demo-re-pair-2024",
+  "title": "Two relation-extraction papers: shared benchmarks, different settings",
+  "language": [
+    "en"
+  ],
+  "materials": [
+    {
+      "name": "primary-publisher.xml",
+      "kind": "jats",
+      "role": "primary"
+    },
+    {
+      "name": "secondary-publisher.xml",
+      "kind": "jats",
+      "role": "secondary"
+    },
+    {
+      "name": "material.json",
+      "kind": "paragraph-index"
+    },
+    {
+      "name": "primary-material.json",
+      "kind": "paragraph-json",
+      "role": "primary"
+    },
+    {
+      "name": "secondary-material.json",
+      "kind": "paragraph-json",
+      "role": "secondary"
+    },
+    {
+      "name": "corpus-manifest.json",
+      "kind": "manifest"
+    }
+  ],
+  "output_contract": {
+    "type": "object",
+    "required": [
+      "case_id",
+      "status",
+      "graph",
+      "queries",
+      "evidence",
+      "alignment",
+      "conflicts",
+      "uncertainty"
+    ],
+    "properties": {
+      "case_id": {
+        "type": "string",
+        "description": "identifier from the input case.json"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "success",
+          "partial",
+          "unable"
+        ],
+        "description": "honest run status"
+      },
+      "graph": {
+        "type": "object",
+        "description": "nodes and edges with bound evidence"
+      },
+      "nodes": {
+        "type": "array",
+        "description": "entity nodes"
+      },
+      "edges": {
+        "type": "array",
+        "description": "typed relations"
+      },
+      "queries": {
+        "type": "array",
+        "description": "at least three executed queries with results"
+      },
+      "evidence": {
+        "type": "array",
+        "description": "one record per claim with source, paragraph and quote"
+      },
+      "alignment": {
+        "type": "object",
+        "description": "merge decisions with their justification"
+      },
+      "conflicts": {
+        "type": "array",
+        "description": "kept-separate or contradictory findings"
+      },
+      "sources": {
+        "type": "array",
+        "description": "provenance of each paper"
+      },
+      "uncertainty": {
+        "type": "array",
+        "description": "what the run could not establish"
+      },
+      "statistics": {
+        "type": "object",
+        "description": "counts by node and edge type"
+      }
+    }
+  }
+}

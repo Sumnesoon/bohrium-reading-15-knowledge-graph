@@ -1,0 +1,124 @@
+{
+  "schema_version": "kg-1.0",
+  "status": "pass",
+  "errors": [],
+  "warnings": [],
+  "checks": [
+    {
+      "check": "V01_node_ids_unique",
+      "ok": true,
+      "detail": "90 nodes, 90 unique ids"
+    },
+    {
+      "check": "V02_edge_ids_unique",
+      "ok": true,
+      "detail": "14 edges, 14 unique ids"
+    },
+    {
+      "check": "V03_node_types_closed",
+      "ok": true,
+      "detail": "unknown node types: []"
+    },
+    {
+      "check": "V04_relations_closed",
+      "ok": true,
+      "detail": "unknown relation types: []"
+    },
+    {
+      "check": "V05_endpoints_exist",
+      "ok": true,
+      "detail": "dangling edges: []"
+    },
+    {
+      "check": "V06_endpoint_types_allowed",
+      "ok": true,
+      "detail": "type violations: []"
+    },
+    {
+      "check": "V07_node_evidence_verifiable",
+      "ok": true,
+      "detail": "0 node mentions fail verification: []"
+    },
+    {
+      "check": "V08_edge_evidence_verifiable",
+      "ok": true,
+      "detail": "0 edges fail verification: []"
+    },
+    {
+      "check": "V09_labels_grounded",
+      "ok": true,
+      "detail": "nodes whose label is absent from their own quote: []"
+    },
+    {
+      "check": "V10_strength_vocabulary",
+      "ok": true,
+      "detail": "bad strength values: []"
+    },
+    {
+      "check": "V11_inferred_not_asserted",
+      "ok": true,
+      "detail": "inferred edges must set asserted=false: []"
+    },
+    {
+      "check": "V12_direction_present",
+      "ok": true,
+      "detail": "edges without direction: []"
+    },
+    {
+      "check": "V13_condition_for_comparative",
+      "ok": true,
+      "detail": "comparative/metric edges without a condition string (condition_reported=false is acceptable, the field must still say what is known): []"
+    },
+    {
+      "check": "V14_relation_cued",
+      "ok": true,
+      "detail": "edges whose quote contains no cue for their own relation type: []"
+    },
+    {
+      "check": "V15_result_not_cross_paper",
+      "ok": true,
+      "detail": "result nodes spanning more than one paper: []"
+    },
+    {
+      "check": "V16_no_duplicate_labels",
+      "ok": true,
+      "detail": "labels used by more than one node (alignment missed a merge or a homonym): []"
+    },
+    {
+      "check": "V17_no_pdf_page_claims",
+      "ok": true,
+      "detail": "records claim a PDF page although the input has JATS paragraph ids only: []"
+    },
+    {
+      "check": "V18_contract_required_fields",
+      "ok": true,
+      "detail": "missing required fields: []"
+    },
+    {
+      "check": "V19_ids_stable",
+      "ok": true,
+      "detail": "labels that changed id between runs: []"
+    },
+    {
+      "check": "V20_queries_executed",
+      "ok": true,
+      "detail": "6 executed queries (>=3 required)"
+    },
+    {
+      "check": "V21_queries_have_evidence",
+      "ok": true,
+      "detail": "answered queries without evidence: []"
+    },
+    {
+      "check": "V22_empty_queries_explained",
+      "ok": true,
+      "detail": "empty queries must state why: ['Q4']"
+    }
+  ],
+  "counts": {
+    "errors": 0,
+    "warnings": 0,
+    "checks": 22,
+    "passed": 22
+  }
+}

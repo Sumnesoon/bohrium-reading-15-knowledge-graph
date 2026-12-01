@@ -1,0 +1,7 @@
+Figure 1 - evidence-bound literature knowledge graph
+renderer: pillow
+nodes: 90 (44 drawn)  edges: 14
+columns (node types): researcher, method
+edge style: solid = asserted (direct/indirect), dashed = inferred only
+node border: thick = concept shared by both papers, thin = single paper
+truncated: 46 low-degree nodes not drawn (present in graph.json)

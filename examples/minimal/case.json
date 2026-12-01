@@ -1,0 +1,46 @@
+{
+  "case_id": "example-minimal",
+  "title": "Minimal example (illustrative, not a case result)",
+  "materials": [
+    {
+      "name": "paper-material.json",
+      "kind": "paragraph-json"
+    }
+  ],
+  "output_contract": {
+    "type": "object",
+    "required": [
+      "case_id",
+      "status",
+      "graph",
+      "queries",
+      "evidence"
+    ],
+    "properties": {
+      "case_id": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "graph": {
+        "type": "object"
+      },
+      "queries": {
+        "type": "array"
+      },
+      "evidence": {
+        "type": "array"
+      },
+      "alignment": {
+        "type": "object"
+      },
+      "conflicts": {
+        "type": "array"
+      },
+      "uncertainty": {
+        "type": "array"
+      }
+    }
+  }
+}

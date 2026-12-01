@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/litkg/schema/edge.json",
+  "title": "Knowledge-graph edge",
+  "type": "object",
+  "required": ["id", "type", "subject", "object", "direction", "condition", "evidence"],
+  "additionalProperties": true,
+  "properties": {
+    "id": {"type": "string", "pattern": "^R-[0-9]{4}$"},
+    "type": {
+      "type": "string",
+      "enum": ["uses", "evaluates_on", "outperforms", "compares_with", "improves_over",
+               "supports", "contradicts", "proposed_by", "achieves", "measured_by",
+               "has_condition", "applies_to", "extends", "part_of"]
+    },
+    "subject": {"type": "string", "pattern": "^E-[0-9]{4}$"},
+    "object": {"type": "string", "pattern": "^E-[0-9]{4}$"},
+    "direction": {"type": "string", "const": "subject_to_object"},
+    "direction_note": {"type": "string", "description": "Why the arrow points this way when the wording is reversible."},
+    "condition": {"type": "string", "description": "Split, dataset, shot setting, model size or an explicit statement that the source does not state it."},
+    "condition_reported": {"type": "boolean", "description": "true only when the quoted sentence states the condition."},
+    "cue_justification": {"type": "string", "description": "Required when the quote contains no cue for this relation type."},
+    "asserted": {"type": "boolean", "description": "false for inferred edges."},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "evidence": {
+      "type": "object",
+      "required": ["source_id", "paragraph_id", "quote", "strength"],
+      "properties": {
+        "source_id": {"type": "string"},
+        "paragraph_id": {"type": "string"},
+        "quote": {"type": "string"},
+        "start": {"type": ["integer", "null"]},
+        "end": {"type": ["integer", "null"]},
+        "status": {"type": "string", "enum": ["verified", "repaired", "unverified"]},
+        "strength": {"type": "string", "enum": ["direct", "indirect", "inferred"]},
+        "voice": {"type": "string", "enum": ["own", "other", "neutral"]},
+        "voice_reason": {"type": "string"},
+        "cue": {"type": "string"}
+      }
+    },
+    "derived_from": {"type": "string", "enum": ["rule", "agent"]}
+  }
+}
